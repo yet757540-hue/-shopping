@@ -35,13 +35,13 @@ public class ScoreTarget : MonoBehaviour
 
     [Header("ターゲット画像")]
     [SerializeField] private SpriteRenderer iconPrefab;
+    [SerializeField] private float iconforwardOffset = 8f;
     [SerializeField] private float iconHeightOffset = 0.5f;
 
     [Header("表示対象")]
     [SerializeField] private Renderer[] targetRenderers;
 
     private SpriteRenderer iconInstance;
-    private bool isHighlighted = false;
     private bool isCollected = false;
 
     public string DisplayName =>
@@ -61,15 +61,15 @@ public class ScoreTarget : MonoBehaviour
         CacheRenderers();
     }
 
-    private void LateUpdate()
-    {
-        // 画像をカメラの方向に向ける
-        if (iconInstance != null && Camera.main != null)
-        {
-            iconInstance.transform.rotation =
-                Camera.main.transform.rotation;
-        }
-    }
+    //private void LateUpdate()
+    //{
+    //    // 画像をカメラの方向に向ける
+    //    if (iconInstance != null && Camera.main != null)
+    //    {
+    //        iconInstance.transform.rotation =
+    //            Camera.main.transform.rotation;
+    //    }
+    //}
 
     // 取得可能か確認
     public bool CanCollect()
@@ -124,9 +124,7 @@ public class ScoreTarget : MonoBehaviour
             // アイテムの真上に配置
             iconInstance.transform.localPosition =
                 GetIconLocalPosition()
-                + Vector3.up * iconHeightOffset;
-
-            isHighlighted = true;
+                + Vector3.forward * iconforwardOffset;
 
             Debug.Log("ターゲット表示: " + DisplayName, this);
         }
@@ -139,7 +137,6 @@ public class ScoreTarget : MonoBehaviour
                 iconInstance = null;
             }
 
-            isHighlighted = false;
         }
     }
 

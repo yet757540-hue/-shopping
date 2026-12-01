@@ -6,7 +6,7 @@ public sealed class ScoreboardView : MonoBehaviour
 {
     [SerializeField] private TMP_Text text;
     [SerializeField] private Color incompleteColor = Color.red;
-    [SerializeField] private Color normalColor = Color.white;
+    [SerializeField] private Color normalColor = Color.black;
     [Header("納品・カート表示")]
     [SerializeField, Min(220f)] private float panelWidth = 420f;
     //[SerializeField, Min(12)] private int statusFontSize = 24;
