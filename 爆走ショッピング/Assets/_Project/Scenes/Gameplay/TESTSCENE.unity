@@ -10218,9 +10218,9 @@ MonoBehaviour:
   maxReverseSpeed: 7
   triggerDeadZone: 0.1
   stopThreshold: 1
-  turnResetSpeed: 5
+  turnResetSpeed: 8
   stickDeadZone: 0.1
-  turnAcceleration: 20
+  turnAcceleration: 8
   maxAngularSpeed: 3
   readGamepadDirectly: 1
   controlScheme: 1
