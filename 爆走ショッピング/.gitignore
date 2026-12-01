@@ -66,3 +66,7 @@ crashlytics-build.properties
 *.tmp
 *.bak
 *~
+
+# BGM downloaded directly from the artist
+/Assets/Resources/GameplayAudio/
+/Assets/Resources/GameplayAudio.meta

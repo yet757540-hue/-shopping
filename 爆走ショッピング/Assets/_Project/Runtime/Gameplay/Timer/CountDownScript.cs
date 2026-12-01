@@ -11,6 +11,7 @@ public class CountDownScript : MonoBehaviour
     [Header("文字を入れるテキスト")]
     [SerializeField] private TMP_Text countText;
     [SerializeField] private GameObject countGameObject;
+    [SerializeField] private AudioSource gameplayMusic;
 
     private　bool endCount=false;
     private double CountTime = 3;
@@ -19,6 +20,10 @@ public class CountDownScript : MonoBehaviour
     private void Awake()
     {
         Time.timeScale = 0f;
+        if (gameplayMusic != null)
+        {
+            gameplayMusic.clip = Resources.Load<AudioClip>("GameplayAudio/Dotabata_C-Loop");
+        }
     }
     void Start()
     {
@@ -49,6 +54,10 @@ public class CountDownScript : MonoBehaviour
         
         endCount = true;
         Time.timeScale = 1f;
+        if (gameplayMusic != null && gameplayMusic.clip != null)
+        {
+            gameplayMusic.Play();
+        }
         countGameObject.SetActive(false);
     }
 }
