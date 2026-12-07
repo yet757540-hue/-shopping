@@ -31,6 +31,8 @@ public class PlayerManager : MonoBehaviour
     // ゲームパッドを直接読むかどうかと、加速・ブレーキのボタン配置です。
     [Header("入力設定")]
     [SerializeField] private bool readGamepadDirectly = true;
+    [SerializeField] private bool readMouseDirectly = true;
+    [SerializeField] private bool readKeyboardDirectly = true;
     [SerializeField] private PlayerMovementControlScheme controlScheme = PlayerMovementControlScheme.FaceButtons;
 
     [Header("参照")]
@@ -66,10 +68,9 @@ public class PlayerManager : MonoBehaviour
     // 直接入力が有効な場合に、現在のゲームパッド入力を読み取ります。
     private void Update()
     {
-        Debug.Log(lowSpeedAcceleration);
-        if (readGamepadDirectly)
+        if (readGamepadDirectly || readMouseDirectly)
         {
-            ReadGamepadInput();
+            ReadDirectInput();
         }
     }
     public IEnumerator acc_BuffRoutine(float duration)
@@ -92,21 +93,6 @@ public class PlayerManager : MonoBehaviour
         highSpeedAcceleration = originalHighSpeed;
     }
 
-    public IEnumerator Time_BuffRoutine(float duration)
-    {
-        Debug.Log("uoooooooooo");
-
-        double originalTimeSpeed = timerManager.countdown;
-        
-        // バフ適用
-        timerManager.countdown = 0.3;
-
-        yield return new WaitForSeconds(duration);
-
-        candyBuffScript.lotteryCandy_Time = false;
-
-        timerManager.countdown =originalTimeSpeed;
-    }
     // 物理処理は順序を固定し、加速→旋回→上限適用の流れを保ちます。
     private void FixedUpdate()
     {
@@ -179,37 +165,104 @@ public class PlayerManager : MonoBehaviour
     }
 
     // 操作方式に対応するボタンを読み取り、未接続なら入力をゼロにします。
-    private void ReadGamepadInput()
+
+    private void ReadDirectInput()
     {
-        Gamepad gamepad = Gamepad.current;
+        float steer = 0f;
+        float accelerate = 0f;
+        float brake = 0f;
 
-        if (gamepad == null)
+        // ゲームパッド入力
+        if (readGamepadDirectly)
         {
-            SetMoveInput(0f, 0f, 0f);
-            return;
+            Gamepad gamepad = Gamepad.current;
+
+            if (gamepad != null)
+            {
+                steer = gamepad.leftStick.x.ReadValue();
+
+                switch (controlScheme)
+                {
+                    case PlayerMovementControlScheme.FaceButtons:
+                        accelerate = gamepad.buttonEast.ReadValue();
+                        brake = gamepad.buttonSouth.ReadValue();
+                        break;
+
+                    case PlayerMovementControlScheme.Triggers:
+                        accelerate = gamepad.rightTrigger.ReadValue();
+                        brake = gamepad.leftTrigger.ReadValue();
+                        break;
+                }
+            }
         }
 
-        float steer = gamepad.leftStick.x.ReadValue();
-
-        switch (controlScheme)
+        // キーボード入力（方向転換のみ）
+        if (readKeyboardDirectly && Keyboard.current != null)
         {
-            case PlayerMovementControlScheme.FaceButtons:
-                SetMoveInput(
-                    steer,
-                    gamepad.buttonEast.ReadValue(),
-                    gamepad.buttonSouth.ReadValue()
-                );
-                break;
-            case PlayerMovementControlScheme.Triggers:
-            default:
-                SetMoveInput(
-                    steer,
-                    gamepad.rightTrigger.ReadValue(),
-                    gamepad.leftTrigger.ReadValue()
-                );
-                break;
+            Keyboard keyboard = Keyboard.current;
+
+            if (keyboard.leftArrowKey.isPressed ||
+                keyboard.aKey.isPressed)
+            {
+                steer = -1f;
+            }
+
+            if (keyboard.rightArrowKey.isPressed ||
+                keyboard.dKey.isPressed)
+            {
+                steer = 1f;
+            }
         }
+
+        // マウス入力（前進・後退のみ）
+        if (readMouseDirectly && Mouse.current != null)
+        {
+            // 左クリックで前進
+            if (Mouse.current.leftButton.isPressed)
+            {
+                accelerate = 1f;
+            }
+
+            // 右クリックでブレーキ・後退
+            if (Mouse.current.rightButton.isPressed)
+            {
+                brake = 1f;
+            }
+        }
+
+        SetMoveInput(steer, accelerate, brake);
     }
+    //private void ReadGamepadInput()
+    //{
+    //    Gamepad gamepad = Gamepad.current;
+
+    //    if (gamepad == null)
+    //    {
+    //        SetMoveInput(0f, 0f, 0f);
+    //        return;
+    //    }
+
+    //    float steer = gamepad.leftStick.x.ReadValue();
+
+    //    switch (controlScheme)
+    //    {
+    //        case PlayerMovementControlScheme.FaceButtons:
+    //            SetMoveInput(
+    //                steer,
+    //                gamepad.buttonEast.ReadValue(),
+    //                gamepad.buttonSouth.ReadValue()
+    //            );
+    //            break;
+    //        case PlayerMovementControlScheme.Triggers:
+    //        default:
+    //            SetMoveInput(
+    //                steer,
+    //                gamepad.rightTrigger.ReadValue(),
+    //                gamepad.leftTrigger.ReadValue()
+    //            );
+    //            break;
+    //    }
+    //}
 
     // アクセル、ブレーキ、後退の三状態をここで分岐します。
     private void ApplyDriveInput()

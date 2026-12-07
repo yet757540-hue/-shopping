@@ -8,7 +8,7 @@ public class TimerManager : MonoBehaviour
 {
     // 動作方針を切り替える Inspector 設定です。
     [Header("設定")]
-    [SerializeField] private float countdownDuration = 180f;
+    public float countdownDuration = 180f;
     [SerializeField] private bool showDebugLog = false;
 
     // Inspector から接続する通知用フィールドです。実際の発火条件は各処理で決まります。

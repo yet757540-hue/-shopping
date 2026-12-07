@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class CandyBuffScript : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class CandyBuffScript : MonoBehaviour
 
     
     [SerializeField]private float BuffTime = 20;
+    private double originalTimeSpeed;
 
     private float randomValue;
     private bool beforeCandy_acc = false;
@@ -20,10 +22,8 @@ public class CandyBuffScript : MonoBehaviour
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    //Candyは加速度アップ、障害物破壊、時間遅く
+    //Candyは目標の位置が赤く光る、時間遅く
     //Candyは20秒持続、重複可
-
-    //加速度
 
     //アメはノーマルは30%ずつ、スペシャル(全部盛り)は10%
     private void Start()
@@ -81,21 +81,24 @@ public class CandyBuffScript : MonoBehaviour
     {
         StartCoroutine(playerManager.acc_BuffRoutine(BuffTime));
     }
-    //破壊
-    private void break_Candy()
-    {
-        if (lotteryCandy_break == true)
-        {
-            playerManager.SetLoadInfluence(2f, 1f, 1f, 1f);
-        }
-        else
-        {
-            playerManager.SetLoadInfluence(1f, 1f, 1f, 1f);
-        }
-    }
-    //時間遅延
+    //時間追加
     private void Time_Candy()
     {
-        StartCoroutine(playerManager.Time_BuffRoutine(BuffTime));
+       StartCoroutine(Time_BuffRoutine(BuffTime));
+    }
+    private IEnumerator Time_BuffRoutine(float duration)
+    {
+        Debug.Log("uoooooooooo");
+
+        originalTimeSpeed = timerManager.countdown;
+
+        // バフ適用
+        timerManager.countdown = 0.3;
+
+        yield return new WaitForSeconds(duration);
+
+        lotteryCandy_Time = false;
+
+        timerManager.countdown = originalTimeSpeed;
     }
 }
