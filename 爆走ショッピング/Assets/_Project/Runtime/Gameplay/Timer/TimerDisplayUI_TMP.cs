@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using TMPro;
+using System.Text;
 
 /// <summary>TimerManager の残り時間を HUD に反映します。</summary>
 public class TimerDisplayUI_TMP : MonoBehaviour
@@ -9,6 +10,9 @@ public class TimerDisplayUI_TMP : MonoBehaviour
     [SerializeField] private TimerManager timerManager;
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private RectTransform timerRect;
+
+    [Header("数字画像")]
+    [SerializeField] private TMP_SpriteAsset timerSpriteAsset;
 
     [Header("実行時 UI")]
     [SerializeField] private Vector2 size = new Vector2(260f, 64f);
@@ -44,6 +48,7 @@ public class TimerDisplayUI_TMP : MonoBehaviour
     {
         ResolveReferences();
         EnsureTimerText();
+        ConfigureTimerText();
         SubscribeTimer();
         RefreshFromTimer();
     }
@@ -147,6 +152,8 @@ public class TimerDisplayUI_TMP : MonoBehaviour
 
     private void ResetTimerView()
     {
+        lastDisplayedCentiseconds = -1;
+
         if (timerRect != null)
         {
             timerRect.anchoredPosition = topPosition;
@@ -185,6 +192,14 @@ public class TimerDisplayUI_TMP : MonoBehaviour
         timerText.alignment = TextAlignmentOptions.Center;
         timerText.textWrappingMode = TextWrappingModes.NoWrap;
         timerText.raycastTarget = false;
+
+        // 数字画像を設定
+        if (timerSpriteAsset != null)
+        {
+            timerText.spriteAsset = timerSpriteAsset;
+        }
+
+        timerText.richText = true;
     }
 
     private void UpdateTimerText(float remainingTime, bool force)
@@ -193,6 +208,8 @@ public class TimerDisplayUI_TMP : MonoBehaviour
         {
             return;
         }
+
+        remainingTime = Mathf.Max(0f, remainingTime);
 
         int centiseconds = Mathf.FloorToInt(remainingTime * 100f);
 
@@ -205,9 +222,37 @@ public class TimerDisplayUI_TMP : MonoBehaviour
 
         int minutes = Mathf.FloorToInt(remainingTime / 60f);
         int seconds = Mathf.FloorToInt(remainingTime % 60f);
-        //int milliseconds = centiseconds % 100;
 
-        timerText.text = $"{minutes:00}:{seconds:00}";
+        // タイマー文字列を作成
+        string timeString = $"{minutes:00}:{seconds:00}";
+
+        // 数字を画像スプライトに変換
+        timerText.text = ConvertToSpriteText(timeString);
+    }
+
+    private string ConvertToSpriteText(string text)
+    {
+        StringBuilder result = new StringBuilder();
+
+        foreach (char c in text)
+        {
+            if (char.IsDigit(c))
+            {
+                result.Append("<sprite name=\"");
+                result.Append(c);
+                result.Append("\">");
+            }
+            else if (c == ':')
+            {
+                result.Append("<sprite name=\"colon\">");
+            }
+            else
+            {
+                result.Append(c);
+            }
+        }
+
+        return result.ToString();
     }
 
     private void DestroyTimerView()
