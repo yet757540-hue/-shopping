@@ -15073,7 +15073,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: 45bc58051875c9c4d8c24c22635642fe, type: 2}
+  m_spriteAsset: {fileID: 11400000, guid: ab015ae89d751ed4789d577e05ded930, type: 2}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -17616,9 +17616,9 @@ MonoBehaviour:
   timerRect: {fileID: 1182642090}
   timerSpriteAsset: {fileID: 0}
   size: {x: 260, y: 64}
-  fontSize: 80
+  fontSize: 70
   textColor: {r: 1, g: 1, b: 1, a: 1}
-  topPosition: {x: 0, y: 550}
+  topPosition: {x: 25, y: 530}
   hideAfterStop: 0
   destroyWhenCompleted: 1
 --- !u!4 &1329814068
