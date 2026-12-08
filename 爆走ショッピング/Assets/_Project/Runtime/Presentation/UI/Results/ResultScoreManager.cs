@@ -4,13 +4,13 @@ using UnityEngine;
 public class ResultScoreManager : MonoBehaviour
 {
     [SerializeField] private TMP_Text scoreText;
-    
+
 
     private void Start()
     {
         int ResultScore = PlayerPrefs.GetInt("score", 0);
 
         Debug.Log(ResultScore);
-        scoreText.text ="„Çπ„Ç≥„Ç¢„ÄÄ"+ ResultScore.ToString();
+        scoreText.text = "ÉXÉRÉAÅ@" + ResultScore.ToString();
     }
 }
