@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Seasoning_tanaA
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 1170970068873931921, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -224,6 +228,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: be531a6927217724384dd51b8420fda4, type: 3}
       propertyPath: m_Name
       value: tana_seasoning_B
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: be531a6927217724384dd51b8420fda4, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

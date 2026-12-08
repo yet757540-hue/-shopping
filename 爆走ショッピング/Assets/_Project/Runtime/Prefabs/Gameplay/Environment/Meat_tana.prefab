@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Meat_tana
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f3896195eecd8cf479fe64c0c53e4ecd, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -966204126061902051, guid: f3896195eecd8cf479fe64c0c53e4ecd, type: 3}
@@ -177,6 +181,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2334911690800982523}
     m_Modifications:
+    - target: {fileID: -9048296328749522284, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -229,9 +237,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5692450309554825779, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -2300938926526970830, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
       propertyPath: m_Name
       value: tana_B_meat
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 992467886768015681, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2025043712195002159, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2586359688215972917, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3700523685704585766, guid: c30fea619b5ae934b99e29f876f1ffb3, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

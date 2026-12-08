@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: shelf_detergent
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 92de80386a02cd84f8e5a7f3225c4aa0, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -130,6 +134,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Necessities_tana
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 1170970068873931921, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -189,6 +197,7 @@ MonoBehaviour:
     displayName: "\u305B\u3093\u3056\u3044"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+  iconforwardOffset: 8
   iconHeightOffset: 0.5
   targetRenderers: []
 --- !u!65 &8782324110349829033

@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: shelf_meat
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 8b400aa04cb51ab4ebbb5068b0886ddb, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -102,6 +106,7 @@ MonoBehaviour:
     displayName: "\u304E\u3085\u3046\u306B\u304F"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+  iconforwardOffset: 8
   iconHeightOffset: 0.5
   targetRenderers: []
 --- !u!65 &-2166688492025828164
