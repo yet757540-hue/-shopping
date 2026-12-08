@@ -11484,12 +11484,19 @@ MonoBehaviour:
   maxShakeDuration: 0.8
   shakeCooldown: 0.08
   collisionClips:
-  - {fileID: 8300000, guid: 45e484ae459aab84ea75005de779efc0, type: 3}
-  minCollisionVolume: 0.002
-  maxCollisionVolume: 0.01
+  - {fileID: 8300000, guid: e8b0bb260af94872ad2710364e9f866f, type: 3}
+  - {fileID: 8300000, guid: 12653d9f20ab4324a3ac02e0a1c96936, type: 3}
+  - {fileID: 8300000, guid: 272bb1e1e3d8460a86fd2826dc098371, type: 3}
+  heavyCollisionClips:
+  - {fileID: 8300000, guid: 468cdd55591447b9aa7d9a50fd571cac, type: 3}
+  - {fileID: 8300000, guid: ab441bcbd9da4ab185f6575513b6dab3, type: 3}
+  - {fileID: 8300000, guid: e74acaf5b53744beb92e2411ce0a311d, type: 3}
+  heavyCollisionThreshold: 0.5
+  minCollisionVolume: 0.23
+  maxCollisionVolume: 0.65
   minCollisionPitch: 0.9
   maxCollisionPitch: 1.1
-  soundCooldown: 1
+  soundCooldown: 0.15
 --- !u!82 &916096232
 AudioSource:
   m_ObjectHideFlags: 0
