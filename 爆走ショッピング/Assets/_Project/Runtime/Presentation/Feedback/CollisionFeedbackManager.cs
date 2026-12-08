@@ -29,6 +29,8 @@ public class CollisionFeedbackManager : MonoBehaviour
     // ランダム再生する音と、音量・ピッチ・再生間隔の設定です。
     [Header("効果音設定")]
     [SerializeField] private AudioClip[] collisionClips;
+    [SerializeField] private AudioClip[] heavyCollisionClips;
+    [SerializeField, Range(0f, 1f)] private float heavyCollisionThreshold = 0.5f;
     [SerializeField] private float minCollisionVolume = 0.2f;
     [SerializeField] private float maxCollisionVolume = 1.0f;
     [SerializeField] private float minCollisionPitch = 0.9f;
@@ -154,7 +156,10 @@ public class CollisionFeedbackManager : MonoBehaviour
             return;
         }
 
-        AudioClip clip = collisionClips[Random.Range(0, collisionClips.Length)];
+        AudioClip[] clips = impactRate >= heavyCollisionThreshold && heavyCollisionClips is { Length: > 0 }
+            ? heavyCollisionClips
+            : collisionClips;
+        AudioClip clip = clips[Random.Range(0, clips.Length)];
 
         if (clip == null)
         {
