@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3126895776416966650
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -147.26968
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5727184
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.348901
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      propertyPath: m_Name
+      value: tana_sweets_B
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1274537612641264486}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -7557714904847125941}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8417505415261926417}
+  m_SourcePrefab: {fileID: 100100000, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+--- !u!1 &2856864316543310507 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d03e40fceb9c0394687f6a64edfcd990, type: 3}
+  m_PrefabInstance: {fileID: 3126895776416966650}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1274537612641264486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2856864316543310507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03e22255978be8642a4d95e2fff38c11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreTarget
+  displayName: 
+  itemId: 
+  itemWeight: 1
+  collectOnce: 1
+  hideWhenCollected: 0
+  shelfProducts: []
+  iconPrefab: {fileID: 0}
+  iconforwardOffset: 8
+  iconHeightOffset: 0.5
+  targetRenderers: []
+--- !u!65 &-7557714904847125941
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2856864316543310507}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.001794, y: 3.145437, z: 1.4029295}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-8417505415261926417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2856864316543310507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c538f1f40aae304ea0c4c0e76ec8d8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectAttach
+  particle: {fileID: 0}
