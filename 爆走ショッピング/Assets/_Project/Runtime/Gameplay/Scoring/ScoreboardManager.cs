@@ -38,7 +38,9 @@ public class ScoreboardManager : MonoBehaviour
     [SerializeField] private ImpactSettings impactSettings;
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private TMP_Text scoreboardText;
-    [SerializeField] private SettlementArea settlementArea;
+    [SerializeField]
+    private SettlementArea[] settlementAreas =
+     Array.Empty<SettlementArea>();
     [SerializeField] private ScoreboardView scoreboardView;
     [SerializeField] private CandyBuffScript candyBuffScript;
 
@@ -89,7 +91,6 @@ public class ScoreboardManager : MonoBehaviour
     private bool isBoardActive = false;
     private bool canSettleCurrentTargets = true;
     private ScoreTarget[] targetPool = Array.Empty<ScoreTarget>();
-    private SettlementArea subscribedSettlementArea;
 
 
     public event Action StateChanged;
@@ -150,18 +151,14 @@ public class ScoreboardManager : MonoBehaviour
             return true;
         }
     }
-
-   
     private void Update()
     {
-        if(CanDeliver)
+        if (carrytext == null)
         {
-            carrytext.SetActive(true);
+            return;
         }
-        else
-        {
-            carrytext.SetActive(false);
-        }
+
+        carrytext.SetActive(CanDeliver);
     }
     // 目標ボードが有効で、目標が一件以上あるかを返します。
     public bool IsActive => isBoardActive && activeEntries.Count > 0;
@@ -219,7 +216,7 @@ public class ScoreboardManager : MonoBehaviour
         }
 
         // エリア内で次の目標が始まった場合は、一度退出するまで再結算を許可しません。
-        canSettleCurrentTargets = settlementArea == null || !settlementArea.HasPlayerInside;
+        canSettleCurrentTargets = !HasAnyPlayerInside();
         StopIncompleteFlash();
         RestoreAllTargetHighlights();
         ResetTargetCollectionState();
@@ -440,13 +437,13 @@ public class ScoreboardManager : MonoBehaviour
     public void Initialize(
         ImpactSettings configuredImpactSettings,
         PlayerInventory configuredInventory,
-        SettlementArea configuredSettlementArea,
+        SettlementArea[] configuredSettlementAreas,
         ScoreTarget[] configuredTargets,
         ScoreboardView configuredView)
     {
         impactSettings = configuredImpactSettings;
         inventory = configuredInventory;
-        settlementArea = configuredSettlementArea;
+        settlementAreas = configuredSettlementAreas ?? Array.Empty<SettlementArea>();
         targetPool = configuredTargets ?? Array.Empty<ScoreTarget>();
         scoreboardView = configuredView;
 
@@ -467,49 +464,82 @@ public class ScoreboardManager : MonoBehaviour
     }
 
     // 結算エリアへの入場時に車内を降ろし、今回の納品を反映します。
+
     private void HandleSettlementAreaEntered()
     {
         TrySettleCompletedTargets();
     }
 
-    // 一度エリアから出たことで、次回入場時の結算を許可します。
+    // 全ての結算エリアから退出した場合だけ、次回の納品を許可する
     private void HandleSettlementAreaExited()
     {
-        canSettleCurrentTargets = true;
+        if (!HasAnyPlayerInside())
+        {
+            canSettleCurrentTargets = true;
+        }
     }
+
+    // どれか一つでも結算エリア内にプレイヤーがいるか確認
+    private bool HasAnyPlayerInside()
+    {
+        if (settlementAreas == null)
+        {
+            return false;
+        }
+
+        foreach (SettlementArea area in settlementAreas)
+        {
+            if (area != null && area.HasPlayerInside)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
 
     // 以前のエリアの購読を解除し、現在のエリアへ重複なく登録します。
+
     private void SubscribeSettlementArea()
     {
-        if (settlementArea == null)
+        if (settlementAreas == null)
         {
             return;
         }
 
-        if (subscribedSettlementArea != null && subscribedSettlementArea != settlementArea)
+        foreach (SettlementArea area in settlementAreas)
         {
-            subscribedSettlementArea.PlayerEntered -= HandleSettlementAreaEntered;
-            subscribedSettlementArea.PlayerExited -= HandleSettlementAreaExited;
-        }
+            if (area == null)
+            {
+                continue;
+            }
 
-        subscribedSettlementArea = settlementArea;
-        subscribedSettlementArea.PlayerEntered -= HandleSettlementAreaEntered;
-        subscribedSettlementArea.PlayerExited -= HandleSettlementAreaExited;
-        subscribedSettlementArea.PlayerEntered += HandleSettlementAreaEntered;
-        subscribedSettlementArea.PlayerExited += HandleSettlementAreaExited;
+            area.PlayerEntered -= HandleSettlementAreaEntered;
+            area.PlayerExited -= HandleSettlementAreaExited;
+
+            area.PlayerEntered += HandleSettlementAreaEntered;
+            area.PlayerExited += HandleSettlementAreaExited;
+        }
     }
 
-    // 実際に購読したエリアから入退場通知を解除し、購読先をクリアします。
     private void UnsubscribeSettlementArea()
     {
-        if (subscribedSettlementArea == null)
+        if (settlementAreas == null)
         {
             return;
         }
 
-        subscribedSettlementArea.PlayerEntered -= HandleSettlementAreaEntered;
-        subscribedSettlementArea.PlayerExited -= HandleSettlementAreaExited;
-        subscribedSettlementArea = null;
+        foreach (SettlementArea area in settlementAreas)
+        {
+            if (area == null)
+            {
+                continue;
+            }
+
+            area.PlayerEntered -= HandleSettlementAreaEntered;
+            area.PlayerExited -= HandleSettlementAreaExited;
+        }
     }
 
     // 所持品の変化を重複なく購読し、目標表示の更新につなげます。

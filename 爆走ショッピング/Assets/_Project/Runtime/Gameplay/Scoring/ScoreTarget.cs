@@ -35,11 +35,21 @@ public class ScoreTarget : MonoBehaviour
 
     [Header("ターゲット画像")]
     [SerializeField] private SpriteRenderer iconPrefab;
-    [SerializeField] private float iconforwardOffset = 8f;
-    [SerializeField] private float iconHeightOffset = 0.5f;
+
+    [Header("アイコン位置調整")]
+    [SerializeField]
+    private Vector3 iconPositionOffset =
+        new Vector3(0f, 0.5f, 8f);
+
+    [Header("アイコン回転調整")]
+    [SerializeField]
+    private Vector3 iconRotationOffset =
+        Vector3.zero;
 
     [Header("表示対象")]
     [SerializeField] private Renderer[] targetRenderers;
+
+    
 
     private SpriteRenderer iconInstance;
     private bool isCollected = false;
@@ -98,6 +108,7 @@ public class ScoreTarget : MonoBehaviour
     }
 
     // ターゲット画像の表示・非表示
+    // ターゲット画像の表示・非表示
     public void SetHighlighted(bool highlighted)
     {
         if (highlighted)
@@ -121,10 +132,13 @@ public class ScoreTarget : MonoBehaviour
             // 画像を生成
             iconInstance = Instantiate(iconPrefab, transform);
 
-            // アイテムの真上に配置
+            // オブジェクト上端を基準に位置を調整
             iconInstance.transform.localPosition =
-                GetIconLocalPosition()
-                + Vector3.forward * iconforwardOffset;
+                GetIconLocalPosition() + iconPositionOffset;
+
+            // 画像の回転を調整
+            iconInstance.transform.localRotation =
+                Quaternion.Euler(iconRotationOffset);
 
             Debug.Log("ターゲット表示: " + DisplayName, this);
         }
@@ -136,7 +150,6 @@ public class ScoreTarget : MonoBehaviour
                 Destroy(iconInstance.gameObject);
                 iconInstance = null;
             }
-
         }
     }
 
@@ -228,6 +241,5 @@ public class ScoreTarget : MonoBehaviour
     private void OnValidate()
     {
         itemWeight = Mathf.Max(0f, itemWeight);
-        iconHeightOffset = Mathf.Max(0f, iconHeightOffset);
     }
 }

@@ -15,7 +15,9 @@ public sealed class GameSessionRoot : MonoBehaviour
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private PlayerCollisionReporter collisionReporter;
     [SerializeField] private ImpactSettings impactSettings;
-    [SerializeField] private SettlementArea settlementArea;
+    [SerializeField]
+    private SettlementArea[] settlementAreas =
+       System.Array.Empty<SettlementArea>();
     [SerializeField] private TimerManager timerManager;
     [SerializeField] private ScoreboardManager scoreboardManager;
     [SerializeField] private GameTimePauseManager pauseManager;
@@ -47,6 +49,7 @@ public sealed class GameSessionRoot : MonoBehaviour
     private void Awake()
     {
 
+        AutoAssignSettlementAreas();
         AutoAssignScoreTargets();
 
         if (!ValidateReferences(true))
@@ -68,6 +71,22 @@ public sealed class GameSessionRoot : MonoBehaviour
 
         scoreTargets = FindObjectsByType<ScoreTarget>(FindObjectsInactive.Exclude);
         Debug.Log("[GameSessionRoot] Auto-assigned ScoreTargets: " + scoreTargets.Length, this);
+    }
+    private void AutoAssignSettlementAreas()
+    {
+        if (settlementAreas != null && settlementAreas.Length > 0)
+        {
+            return;
+        }
+
+        settlementAreas =
+            FindObjectsByType<SettlementArea>(FindObjectsInactive.Exclude);
+
+        Debug.Log(
+            "[GameSessionRoot] Auto-assigned SettlementAreas: "
+            + settlementAreas.Length,
+            this
+        );
     }
 
 
@@ -95,7 +114,6 @@ public sealed class GameSessionRoot : MonoBehaviour
         {
             Require(collisionReporter, nameof(collisionReporter), missing);
             Require(impactSettings, nameof(impactSettings), missing);
-            Require(settlementArea, nameof(settlementArea), missing);
             Require(scoreboardManager, nameof(scoreboardManager), missing);
             Require(collisionFeedback, nameof(collisionFeedback), missing);
             Require(inventoryInfluence, nameof(inventoryInfluence), missing);
@@ -104,8 +122,10 @@ public sealed class GameSessionRoot : MonoBehaviour
             Require(scoreboardView, nameof(scoreboardView), missing);
             Require(optionMenu, nameof(optionMenu), missing);
             Require(resultScreen, nameof(resultScreen), missing);
-
-    
+            if (settlementAreas == null || settlementAreas.Length == 0)
+            {
+                missing.Add(nameof(settlementAreas));
+            }
         }
 
         if (missing.Count == 0)
@@ -127,7 +147,7 @@ public sealed class GameSessionRoot : MonoBehaviour
     // 初期化順をここに並べることで、ゲーム開始時の接続順を追いやすくします。
     private void InitializeSystems()
     {
-        scoreboardManager.Initialize(impactSettings, inventory, settlementArea, scoreTargets, scoreboardView);
+        scoreboardManager.Initialize(impactSettings,inventory,settlementAreas,scoreTargets,scoreboardView);
         inventoryInfluence.Initialize(inventory, player);
         collisionFeedback.Initialize(impactSettings);
         restartManager.Initialize(pauseManager);
@@ -144,10 +164,8 @@ public sealed class GameSessionRoot : MonoBehaviour
         {
             return;
         }
-
         collisionReporter.CollisionEntered += scoreboardManager.RegisterCollision;
         collisionReporter.CollisionEntered += collisionFeedback.PlayFeedback;
-        settlementArea.PlayerExited += timerManager.StartTimer;
         timerManager.Started += scoreboardManager.StartScoreboard;
         timerManager.Stopped += scoreboardManager.StartScoreboard;
         timerManager.ResetCompleted += scoreboardManager.ClearScoreboard;
@@ -162,10 +180,8 @@ public sealed class GameSessionRoot : MonoBehaviour
         {
             return;
         }
-
         collisionReporter.CollisionEntered -= scoreboardManager.RegisterCollision;
         collisionReporter.CollisionEntered -= collisionFeedback.PlayFeedback;
-        settlementArea.PlayerExited -= timerManager.StartTimer;
         timerManager.Started -= scoreboardManager.StartScoreboard;
         timerManager.Stopped -= scoreboardManager.StartScoreboard;
         timerManager.ResetCompleted -= scoreboardManager.ClearScoreboard;

@@ -19,20 +19,22 @@ public class SettlementArea : MonoBehaviour
     // プレイヤーの Collider が一つ以上エリア内に登録されているかを返します。
     public bool HasPlayerInside => playerCollidersInside.Count > 0;
 
-    // エリアの Collider を確認し、トリガー設定が無効なら警告します。
     private void Awake()
     {
         Collider zoneCollider = GetComponent<Collider>();
 
-        if (zoneCollider != null && !zoneCollider.isTrigger)
+        if (zoneCollider == null)
         {
-            Debug.LogWarning("[SettlementArea] Collider should be marked as Trigger.", this);
+            Debug.LogError("[SettlementArea] Colliderが設定されていません。", this);
+            return;
         }
     }
 
     // プレイヤーが複数 Collider を持っても、イベントは一度だけ発生させます。
-    private void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision collision)
     {
+        Collider other = collision.collider;
+
         if (!IsPlayer(other))
         {
             return;
@@ -48,8 +50,10 @@ public class SettlementArea : MonoBehaviour
     }
 
     // 内部のプレイヤー Collider を取り除き、最後の退出時だけ通知します。
-    private void OnTriggerExit(Collider other)
+    private void OnCollisionExit(Collision collision)
     {
+        Collider other = collision.collider;
+
         if (!IsPlayer(other))
         {
             return;
@@ -65,7 +69,6 @@ public class SettlementArea : MonoBehaviour
             HandleExit();
         }
     }
-
     // 同じフレームの重複を防ぎ、入場イベントを通知します。
     public void HandleEnter()
     {

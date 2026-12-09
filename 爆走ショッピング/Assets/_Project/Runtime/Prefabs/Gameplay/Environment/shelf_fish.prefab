@@ -114,8 +114,8 @@ MonoBehaviour:
     displayName: "\u30A2\u30E6"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconforwardOffset: 8
-  iconHeightOffset: 0.5
+  iconPositionOffset: {x: 0, y: 3, z: 0}
+  iconRotationOffset: {x: 0, y: 0, z: 270}
   targetRenderers: []
 --- !u!65 &2129069223766955912
 BoxCollider:

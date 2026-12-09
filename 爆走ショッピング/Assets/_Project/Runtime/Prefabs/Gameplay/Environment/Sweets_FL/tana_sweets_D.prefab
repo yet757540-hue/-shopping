@@ -94,8 +94,8 @@ MonoBehaviour:
   hideWhenCollected: 0
   shelfProducts: []
   iconPrefab: {fileID: 0}
-  iconforwardOffset: 8
-  iconHeightOffset: 0.5
+  iconPositionOffset: {x: 0, y: 0, z: 5}
+  iconRotationOffset: {x: 0, y: 90, z: 0}
   targetRenderers: []
 --- !u!65 &-1617247170421749539
 BoxCollider:
