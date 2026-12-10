@@ -18,7 +18,14 @@ public class SettlementArea : MonoBehaviour
     public event Action PlayerExited;
     // プレイヤーの Collider が一つ以上エリア内に登録されているかを返します。
     public bool HasPlayerInside => playerCollidersInside.Count > 0;
+    public AudioClip sound1;
+    AudioSource audioSource;
 
+    void Start()
+    {
+        //Componentを取得
+        audioSource = GetComponent<AudioSource>();
+    }
     private void Awake()
     {
         Collider zoneCollider = GetComponent<Collider>();
@@ -42,6 +49,10 @@ public class SettlementArea : MonoBehaviour
 
         bool wasEmpty = playerCollidersInside.Count == 0;
         playerCollidersInside.Add(other);
+        if (audioSource != null && sound1 != null)
+        {
+            audioSource.PlayOneShot(sound1);
+        }
 
         if (wasEmpty)
         {
@@ -78,6 +89,7 @@ public class SettlementArea : MonoBehaviour
         }
 
         lastEnterFrame = Time.frameCount;
+
         PlayerEntered?.Invoke();
     }
 
