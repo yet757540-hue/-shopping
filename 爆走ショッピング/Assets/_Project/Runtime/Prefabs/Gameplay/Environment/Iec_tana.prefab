@@ -158,7 +158,7 @@ MonoBehaviour:
   hideWhenCollected: 0
   shelfProducts: []
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: 0, z: 5}
+  iconPositionOffset: {x: 0, y: -0.5, z: 3}
   iconRotationOffset: {x: 0, y: 270, z: 0}
   targetRenderers: []
 --- !u!65 &-3501082628158522910

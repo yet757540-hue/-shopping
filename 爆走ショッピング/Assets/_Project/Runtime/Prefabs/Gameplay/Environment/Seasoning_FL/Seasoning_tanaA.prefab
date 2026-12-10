@@ -80,91 +80,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8499419523578514049}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7146889613731450194}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3191590124374501647}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7197168480714241512}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
 --- !u!4 &7018969139275966821 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
   m_PrefabInstance: {fileID: 7413727917991284366}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &7648154035631518687 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d6f4a1c140e9771439d6f77a38751711, type: 3}
-  m_PrefabInstance: {fileID: 7413727917991284366}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &7146889613731450194
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7648154035631518687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03e22255978be8642a4d95e2fff38c11, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScoreTarget
-  displayName: 
-  itemId: 
-  itemWeight: 1
-  collectOnce: 1
-  hideWhenCollected: 0
-  shelfProducts:
-  - genre: "\u8ABF\u5473\u6599"
-    itemId: Soysaucebox
-    displayName: "\u3057\u3087\u3046\u3086"
-    itemWeight: 0
-  - genre: "\u8ABF\u5473\u6599"
-    itemId: vinegarbox
-    displayName: "\u304A\u9162"
-    itemWeight: 0
-  iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: 0, z: 5}
-  iconRotationOffset: {x: 0, y: 270, z: 0}
-  targetRenderers: []
---- !u!65 &3191590124374501647
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7648154035631518687}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 5.0006676, y: 3.1185462, z: 1.3751062}
-  m_Center: {x: 0.0028121471, y: -0.009483933, z: -0.010003924}
---- !u!114 &7197168480714241512
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7648154035631518687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c538f1f40aae304ea0c4c0e76ec8d8d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectAttach
-  particle: {fileID: 6704568711332667320, guid: ea5e52cd24d405444b8b2006cb7e2e87, type: 3}
 --- !u!1001 &8250234406436318570
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -233,7 +155,8 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3451118302482216456, guid: be531a6927217724384dd51b8420fda4, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

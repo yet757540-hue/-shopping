@@ -104,7 +104,6 @@ public class ScoreTarget : MonoBehaviour
     public void ResetCollected()
     {
         isCollected = false;
-        SetRenderersVisible(true);
     }
 
     // ターゲット画像の表示・非表示
@@ -140,6 +139,8 @@ public class ScoreTarget : MonoBehaviour
             iconInstance.transform.localRotation =
                 Quaternion.Euler(iconRotationOffset);
 
+            iconInstance.transform.localScale =Vector3.one;
+
             Debug.Log("ターゲット表示: " + DisplayName, this);
         }
         else
@@ -156,12 +157,22 @@ public class ScoreTarget : MonoBehaviour
     // Renderer取得
     private void CacheRenderers()
     {
-        if (targetRenderers != null && targetRenderers.Length > 0)
+        // 自分自身のRendererは取得しない
+        // 子オブジェクトのRendererだけを取得する
+        targetRenderers = GetComponentsInChildren<Renderer>(true);
+
+        List<Renderer> childRenderers = new List<Renderer>();
+
+        foreach (Renderer targetRenderer in targetRenderers)
         {
-            return;
+            if (targetRenderer != null &&
+                targetRenderer.gameObject != gameObject)
+            {
+                childRenderers.Add(targetRenderer);
+            }
         }
 
-        targetRenderers = GetComponentsInChildren<Renderer>();
+        targetRenderers = childRenderers.ToArray();
     }
 
     // アイテムの上端の位置を取得

@@ -56,86 +56,9 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3451118302482216456, guid: 1a5c1513c82e809459c34a1d1468d872, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1a5c1513c82e809459c34a1d1468d872, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: -1791142271997139810}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1a5c1513c82e809459c34a1d1468d872, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7477709607839082547}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1a5c1513c82e809459c34a1d1468d872, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: -3717848354040964648}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1a5c1513c82e809459c34a1d1468d872, type: 3}
---- !u!1 &7448381029331114202 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1a5c1513c82e809459c34a1d1468d872, type: 3}
-  m_PrefabInstance: {fileID: 7754247226717054347}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &-1791142271997139810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7448381029331114202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03e22255978be8642a4d95e2fff38c11, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScoreTarget
-  displayName: 
-  itemId: 
-  itemWeight: 1
-  collectOnce: 1
-  hideWhenCollected: 0
-  shelfProducts:
-  - genre: "\u8ABF\u5473\u6599"
-    itemId: Ketchupbox
-    displayName: "\u30B1\u30C1\u30E3\u30C3\u30D7"
-    itemWeight: 0
-  - genre: "\u8ABF\u5473\u6599"
-    itemId: Mayonnaisebox
-    displayName: "\u30DE\u30E8\u30CD\u30FC\u30BA"
-    itemWeight: 0
-  iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconforwardOffset: 8
-  iconHeightOffset: 0.5
-  targetRenderers: []
---- !u!65 &7477709607839082547
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7448381029331114202}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 5.001794, y: 3.145437, z: 1.4029295}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &-3717848354040964648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7448381029331114202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c538f1f40aae304ea0c4c0e76ec8d8d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectAttach
-  particle: {fileID: 6704568711332667320, guid: ea5e52cd24d405444b8b2006cb7e2e87, type: 3}
