@@ -161,6 +161,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1670665
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -944,6 +945,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &34380559
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1379,6 +1381,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &53246826
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2331,6 +2334,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &95608006
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2687,6 +2691,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &118073463
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3153,6 +3158,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 502073935}
     m_Modifications:
+    - target: {fileID: -7050086806837043299, guid: 74c81c32321a1e14e980c00a60a77179, type: 3}
+      propertyPath: iconRotationOffset.y
+      value: 270
+      objectReference: {fileID: 0}
     - target: {fileID: 222791697371410343, guid: 74c81c32321a1e14e980c00a60a77179, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1
@@ -3943,6 +3952,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &178358071
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4636,7 +4646,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7018969139275966821, guid: 00a98c3c9c120d34ebd934ceea022d21, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.589991
+      value: -0.261
       objectReference: {fileID: 0}
     - target: {fileID: 7018969139275966821, guid: 00a98c3c9c120d34ebd934ceea022d21, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4644,7 +4654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7018969139275966821, guid: 00a98c3c9c120d34ebd934ceea022d21, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.04615802
+      value: 0.03
       objectReference: {fileID: 0}
     - target: {fileID: 7018969139275966821, guid: 00a98c3c9c120d34ebd934ceea022d21, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4781,6 +4791,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &233821822
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5754,7 +5765,7 @@ Transform:
   m_GameObject: {fileID: 308626424}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 4.43, y: 1.5, z: -31.86}
+  m_LocalPosition: {x: 4.43, y: 1.5, z: -31.05}
   m_LocalScale: {x: 10.3, y: 3, z: 1.3}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5883,6 +5894,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: -0.5, z: -3}
   iconRotationOffset: {x: 0, y: 90, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!4 &309380822 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: df31c0a75aac06143a700deca3f15d29, type: 3}
@@ -5985,7 +5997,7 @@ Transform:
   m_GameObject: {fileID: 335128832}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 4.43, y: 1.5, z: -10.28}
+  m_LocalPosition: {x: 4.43, y: 1.5, z: -10.75}
   m_LocalScale: {x: 10.3, y: 3, z: 1.3}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6114,6 +6126,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: -0.5, z: 3}
   iconRotationOffset: {x: 0, y: 270, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!1001 &335154540
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6862,6 +6875,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 794863760}
     m_Modifications:
+    - target: {fileID: 3235662485374707566, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4028361647121663675, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
       propertyPath: m_Name
       value: tana_sweets_E (1)
@@ -6880,7 +6897,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4371954274231311361, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.226105
+      value: 0.246
       objectReference: {fileID: 0}
     - target: {fileID: 4371954274231311361, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6888,7 +6905,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4371954274231311361, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.051081557
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 4371954274231311361, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7435,6 +7452,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 502073935}
     m_Modifications:
+    - target: {fileID: -7050086806837043299, guid: 74c81c32321a1e14e980c00a60a77179, type: 3}
+      propertyPath: iconRotationOffset.y
+      value: 270
+      objectReference: {fileID: 0}
     - target: {fileID: 222791697371410343, guid: 74c81c32321a1e14e980c00a60a77179, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1
@@ -7802,8 +7823,9 @@ MonoBehaviour:
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
   iconPositionOffset: {x: 0, y: 3, z: 0}
-  iconRotationOffset: {x: 90, y: 0, z: 0}
+  iconRotationOffset: {x: 0, y: 0, z: 90}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &469253517
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8127,6 +8149,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &491850324
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8741,7 +8764,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6314902502925686189, guid: 37892a2433cc4ed458e1ba4cb2731e07, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.226105
+      value: -0.249
       objectReference: {fileID: 0}
     - target: {fileID: 6314902502925686189, guid: 37892a2433cc4ed458e1ba4cb2731e07, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8749,7 +8772,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6314902502925686189, guid: 37892a2433cc4ed458e1ba4cb2731e07, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.051081557
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 6314902502925686189, guid: 37892a2433cc4ed458e1ba4cb2731e07, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8840,6 +8863,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &530611053
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9114,6 +9138,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &546455429
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9357,7 +9382,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5756346239698016824, guid: dc16a3a4f4d764a49aa52a96aa607962, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.566849
+      value: -0.256
       objectReference: {fileID: 0}
     - target: {fileID: 5756346239698016824, guid: dc16a3a4f4d764a49aa52a96aa607962, type: 3}
       propertyPath: m_LocalPosition.y
@@ -9365,7 +9390,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5756346239698016824, guid: dc16a3a4f4d764a49aa52a96aa607962, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.028352188
+      value: -0.05
       objectReference: {fileID: 0}
     - target: {fileID: 5756346239698016824, guid: dc16a3a4f4d764a49aa52a96aa607962, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9820,6 +9845,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &561043933
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10037,8 +10063,9 @@ MonoBehaviour:
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
   iconPositionOffset: {x: 0, y: 3, z: 0}
-  iconRotationOffset: {x: 90, y: 0, z: 0}
+  iconRotationOffset: {x: 0, y: 0, z: 90}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &563779813
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10181,6 +10208,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &566839163
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10766,6 +10794,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: -0.5, z: -3}
   iconRotationOffset: {x: 0, y: 90, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &587747812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10904,6 +10933,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &591673965
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11280,7 +11310,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5999986494955870330, guid: 54560f74b74fc1e438ebfc8b419911a1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.22609
+      value: 0.247
       objectReference: {fileID: 0}
     - target: {fileID: 5999986494955870330, guid: 54560f74b74fc1e438ebfc8b419911a1, type: 3}
       propertyPath: m_LocalPosition.y
@@ -11288,7 +11318,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5999986494955870330, guid: 54560f74b74fc1e438ebfc8b419911a1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.051093295
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 5999986494955870330, guid: 54560f74b74fc1e438ebfc8b419911a1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11502,6 +11532,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &630349192
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11704,6 +11735,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &635717824
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12031,6 +12063,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &651168731
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12483,8 +12516,9 @@ MonoBehaviour:
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
   iconPositionOffset: {x: 0, y: 2, z: 0}
-  iconRotationOffset: {x: 90, y: 0, z: 0}
+  iconRotationOffset: {x: 0, y: 0, z: 90}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &658832183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12795,6 +12829,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &675749801
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13961,6 +13996,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &784136772
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14323,7 +14359,7 @@ Transform:
   m_GameObject: {fileID: 794863759}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 14.24, y: 1.5, z: -8.158981}
+  m_LocalPosition: {x: 14.24, y: 1.5, z: -8.1}
   m_LocalScale: {x: 10.299999, y: 3, z: 1.2999998}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -14359,8 +14395,9 @@ MonoBehaviour:
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
   iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 270, z: 0}
+  iconRotationOffset: {x: 0, y: 90, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &794863762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15090,6 +15127,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &841133569
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15729,6 +15767,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &889500251
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16004,6 +16043,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &900732357
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16206,6 +16246,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &911667506
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16341,6 +16382,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &912207169
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16768,6 +16810,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &919986446
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17086,11 +17129,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27141070529d93c459594ee37f47ca95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CandyBuffScript
-  playerManager: {fileID: 805123030}
+  scoreboardManager: {fileID: 1895983744}
+  candyHighlightMaterial: {fileID: 2100000, guid: 3c3b0523a21d4f21866d895fc2b250c2, type: 2}
   timerManager: {fileID: 1329814066}
-  BuffTime: 20
-  lotteryCandy_acc: 0
-  lotteryCandy_break: 0
+  BuffTime: 15
+  beforeCandy_Half: 0
+  lotteryCandy_cansee: 0
+  lotteryCandy_Half: 0
   lotteryCandy_Time: 0
 --- !u!4 &959503986 stripped
 Transform:
@@ -17516,7 +17561,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5756346239698016824, guid: dc16a3a4f4d764a49aa52a96aa607962, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.547867
+      value: 0.247
       objectReference: {fileID: 0}
     - target: {fileID: 5756346239698016824, guid: dc16a3a4f4d764a49aa52a96aa607962, type: 3}
       propertyPath: m_LocalPosition.y
@@ -17524,7 +17569,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5756346239698016824, guid: dc16a3a4f4d764a49aa52a96aa607962, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.013751067
+      value: -0.05
       objectReference: {fileID: 0}
     - target: {fileID: 5756346239698016824, guid: dc16a3a4f4d764a49aa52a96aa607962, type: 3}
       propertyPath: m_LocalRotation.w
@@ -17589,15 +17634,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7788456283920286304, guid: 43d181a79a3c15441b2dfa59b7c67ae1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.535233
+      value: 0.237
       objectReference: {fileID: 0}
     - target: {fileID: 7788456283920286304, guid: 43d181a79a3c15441b2dfa59b7c67ae1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.002093792
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7788456283920286304, guid: 43d181a79a3c15441b2dfa59b7c67ae1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.004032392
+      value: 0.02
       objectReference: {fileID: 0}
     - target: {fileID: 7788456283920286304, guid: 43d181a79a3c15441b2dfa59b7c67ae1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -17743,6 +17788,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1007975772
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18204,6 +18250,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1034819718
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19185,6 +19232,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1100170847
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19562,6 +19610,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1126854094
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19752,6 +19801,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1140250712
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19924,7 +19974,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6314902502925686189, guid: 37892a2433cc4ed458e1ba4cb2731e07, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.226105
+      value: 0.255
       objectReference: {fileID: 0}
     - target: {fileID: 6314902502925686189, guid: 37892a2433cc4ed458e1ba4cb2731e07, type: 3}
       propertyPath: m_LocalPosition.y
@@ -19932,7 +19982,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6314902502925686189, guid: 37892a2433cc4ed458e1ba4cb2731e07, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.051081922
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 6314902502925686189, guid: 37892a2433cc4ed458e1ba4cb2731e07, type: 3}
       propertyPath: m_LocalRotation.w
@@ -21366,6 +21416,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1213212012
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22159,6 +22210,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1269506022
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22282,7 +22334,7 @@ Transform:
   m_GameObject: {fileID: 1270945158}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 4.43, y: 1.5, z: -21.09}
+  m_LocalPosition: {x: 4.43, y: 1.5, z: -20.83}
   m_LocalScale: {x: 10.3, y: 3, z: 1.3}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -22398,6 +22450,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: -0.5, z: -3}
   iconRotationOffset: {x: 0, y: 90, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &1270945164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23172,6 +23225,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1309358515
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -23617,7 +23671,7 @@ Transform:
   m_GameObject: {fileID: 1317434331}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 14.21, y: 1.5, z: 2.5510178}
+  m_LocalPosition: {x: 14.21, y: 1.5, z: 2.23}
   m_LocalScale: {x: 10.299999, y: 3, z: 1.2999998}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -23653,8 +23707,9 @@ MonoBehaviour:
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
   iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 270, z: 0}
+  iconRotationOffset: {x: 0, y: 90, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &1317434334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23845,6 +23900,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1329266836
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24479,6 +24535,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1357716492
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24874,6 +24931,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1378411519
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -25047,7 +25105,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5999986494955870330, guid: 54560f74b74fc1e438ebfc8b419911a1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.22609
+      value: -0.254
       objectReference: {fileID: 0}
     - target: {fileID: 5999986494955870330, guid: 54560f74b74fc1e438ebfc8b419911a1, type: 3}
       propertyPath: m_LocalPosition.y
@@ -25055,7 +25113,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5999986494955870330, guid: 54560f74b74fc1e438ebfc8b419911a1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.05109366
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 5999986494955870330, guid: 54560f74b74fc1e438ebfc8b419911a1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25675,6 +25733,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1449822506
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -25872,6 +25931,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1455569799
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26077,6 +26137,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1462747332
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26441,6 +26502,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1484431842
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -26564,7 +26626,7 @@ Transform:
   m_GameObject: {fileID: 1485849660}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 14.31, y: 1.5, z: -18.9}
+  m_LocalPosition: {x: 14.31, y: 1.5, z: -18.26}
   m_LocalScale: {x: 10.299999, y: 3, z: 1.2999998}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -26600,8 +26662,9 @@ MonoBehaviour:
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
   iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 270, z: 0}
+  iconRotationOffset: {x: 0, y: 90, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &1485849663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27149,6 +27212,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1534960557
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28132,7 +28196,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7788456283920286304, guid: 43d181a79a3c15441b2dfa59b7c67ae1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.549991
+      value: -0.253
       objectReference: {fileID: 0}
     - target: {fileID: 7788456283920286304, guid: 43d181a79a3c15441b2dfa59b7c67ae1, type: 3}
       propertyPath: m_LocalPosition.y
@@ -28140,7 +28204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7788456283920286304, guid: 43d181a79a3c15441b2dfa59b7c67ae1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.015382217
+      value: -0.02
       objectReference: {fileID: 0}
     - target: {fileID: 7788456283920286304, guid: 43d181a79a3c15441b2dfa59b7c67ae1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -28811,6 +28875,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1657454149
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -29465,8 +29530,9 @@ MonoBehaviour:
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
   iconPositionOffset: {x: 0, y: 2, z: 0}
-  iconRotationOffset: {x: 90, y: 0, z: 0}
+  iconRotationOffset: {x: 0, y: 0, z: 90}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &1691479976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30133,6 +30199,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1747101361
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -30703,6 +30770,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1778598220
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31040,6 +31108,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1786128700
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31554,7 +31623,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4371954274231311361, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.226105
+      value: -0.249
       objectReference: {fileID: 0}
     - target: {fileID: 4371954274231311361, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
       propertyPath: m_LocalPosition.y
@@ -31562,7 +31631,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4371954274231311361, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.051081922
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 4371954274231311361, guid: 32689c22f8f9bbc45a01389107a41a28, type: 3}
       propertyPath: m_LocalRotation.w
@@ -31743,7 +31812,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7018969139275966821, guid: 00a98c3c9c120d34ebd934ceea022d21, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.59
+      value: 0.238
       objectReference: {fileID: 0}
     - target: {fileID: 7018969139275966821, guid: 00a98c3c9c120d34ebd934ceea022d21, type: 3}
       propertyPath: m_LocalPosition.y
@@ -31751,7 +31820,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7018969139275966821, guid: 00a98c3c9c120d34ebd934ceea022d21, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.04615839
+      value: 0.03
       objectReference: {fileID: 0}
     - target: {fileID: 7018969139275966821, guid: 00a98c3c9c120d34ebd934ceea022d21, type: 3}
       propertyPath: m_LocalRotation.w
@@ -32300,6 +32369,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1864241108
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -32497,6 +32567,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1876517062
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -32811,7 +32882,6 @@ MonoBehaviour:
   - {fileID: 585218270}
   scoreboardView: {fileID: 1752924147}
   candyBuffScript: {fileID: 951648613}
-  targetCount: 4
   minRequiredItemCount: 1
   maxRequiredItemCount: 3
   resetInventoryOnEnd: 1
@@ -33454,6 +33524,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1941767518
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -33921,6 +33992,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 502073935}
     m_Modifications:
+    - target: {fileID: -7050086806837043299, guid: 74c81c32321a1e14e980c00a60a77179, type: 3}
+      propertyPath: iconRotationOffset.y
+      value: 270
+      objectReference: {fileID: 0}
     - target: {fileID: 222791697371410343, guid: 74c81c32321a1e14e980c00a60a77179, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1
@@ -34034,6 +34109,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: -0.5, z: -3}
   iconRotationOffset: {x: 0, y: 90, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &1958494195
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34296,6 +34372,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1977753599
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -34814,6 +34891,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &1994018182
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35711,6 +35789,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &2088944343
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35868,6 +35947,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: -0.5, z: -3}
   iconRotationOffset: {x: 0, y: 90, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &2093050052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36063,6 +36143,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &2113772995
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -36628,15 +36709,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1201025555176894851, guid: e2f5a14b73ee99f4a9e143809bbd2ec5, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1201025555176894851, guid: e2f5a14b73ee99f4a9e143809bbd2ec5, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1201025555176894851, guid: e2f5a14b73ee99f4a9e143809bbd2ec5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1201025555176894851, guid: e2f5a14b73ee99f4a9e143809bbd2ec5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -36726,12 +36807,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3190586813036318277, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3190586813036318277, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3190586813036318277, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 8.67
       objectReference: {fileID: 0}
     - target: {fileID: 3190586813036318277, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
       propertyPath: m_LocalPosition.z
@@ -36797,8 +36882,8 @@ SceneRoots:
   - {fileID: 125732148}
   - {fileID: 585218274}
   - {fileID: 1174720560}
-  - {fileID: 335154540}
   - {fileID: 6504248400263994746}
+  - {fileID: 335154540}
   - {fileID: 3821309959626462928}
   - {fileID: 1299748104}
   - {fileID: 543450652388923527}

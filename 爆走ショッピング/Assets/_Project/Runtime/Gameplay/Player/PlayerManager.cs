@@ -73,25 +73,6 @@ public class PlayerManager : MonoBehaviour
             ReadDirectInput();
         }
     }
-    public IEnumerator acc_BuffRoutine(float duration)
-    {
-        Debug.Log("sineeeeeee");
-        // 元の加速力を保存
-        float originalLowSpeed = lowSpeedAcceleration;
-        float originalHighSpeed = highSpeedAcceleration;
-
-        // バフ適用
-        lowSpeedAcceleration = 50f;
-        highSpeedAcceleration = 50f;
-
-        yield return new WaitForSeconds(duration);
-
-        candyBuffScript.lotteryCandy_acc = false;
-
-        // 元に戻す
-        lowSpeedAcceleration = originalLowSpeed;
-        highSpeedAcceleration = originalHighSpeed;
-    }
 
     // 物理処理は順序を固定し、加速→旋回→上限適用の流れを保ちます。
     private void FixedUpdate()

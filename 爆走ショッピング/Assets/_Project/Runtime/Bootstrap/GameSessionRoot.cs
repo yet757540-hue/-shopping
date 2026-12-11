@@ -147,7 +147,7 @@ public sealed class GameSessionRoot : MonoBehaviour
     // 初期化順をここに並べることで、ゲーム開始時の接続順を追いやすくします。
     private void InitializeSystems()
     {
-        scoreboardManager.Initialize(impactSettings,inventory,settlementAreas,scoreTargets,scoreboardView);
+        scoreboardManager.Initialize(impactSettings, inventory, settlementAreas, scoreTargets, scoreboardView);
         inventoryInfluence.Initialize(inventory, player);
         collisionFeedback.Initialize(impactSettings);
         restartManager.Initialize(pauseManager);
@@ -156,7 +156,13 @@ public sealed class GameSessionRoot : MonoBehaviour
         inventoryHud.Initialize(inventory, inventoryInfluence);
         timerHud.Initialize(timerManager);
     }
-
+    // 新しいゲーム開始時にスコアと目標を初期化します。
+    private void HandleTimerStarted()
+    {
+        scoreboardManager.ClearScoreboard();
+        scoreboardManager.ResetScore();
+        scoreboardManager.StartScoreboard();
+    }
     // UnityEvent ではなく C# イベントを使う接続を、開始時にまとめて登録します。
     private void Subscribe()
     {
@@ -166,7 +172,7 @@ public sealed class GameSessionRoot : MonoBehaviour
         }
         collisionReporter.CollisionEntered += scoreboardManager.RegisterCollision;
         collisionReporter.CollisionEntered += collisionFeedback.PlayFeedback;
-        timerManager.Started += scoreboardManager.StartScoreboard;
+        timerManager.Started += HandleTimerStarted;
         timerManager.Stopped += scoreboardManager.StartScoreboard;
         timerManager.ResetCompleted += scoreboardManager.ClearScoreboard;
         timerManager.Completed += resultScreen.ShowResultScreen;
@@ -182,13 +188,12 @@ public sealed class GameSessionRoot : MonoBehaviour
         }
         collisionReporter.CollisionEntered -= scoreboardManager.RegisterCollision;
         collisionReporter.CollisionEntered -= collisionFeedback.PlayFeedback;
-        timerManager.Started -= scoreboardManager.StartScoreboard;
+        timerManager.Started -= HandleTimerStarted;
         timerManager.Stopped -= scoreboardManager.StartScoreboard;
         timerManager.ResetCompleted -= scoreboardManager.ClearScoreboard;
         timerManager.Completed -= resultScreen.ShowResultScreen;
         subscribed = false;
     }
-
     // 参照が未設定なら、そのフィールド名を不足一覧に追加します。
     private static void Require(Object value, string name, ICollection<string> missing)
     {

@@ -48,8 +48,11 @@ public class ScoreTarget : MonoBehaviour
 
     [Header("表示対象")]
     [SerializeField] private Renderer[] targetRenderers;
+    [Header("ハイライト設定")]
+    [SerializeField] private Material highlightMaterial;
+    private Material[][] originalMaterials;
 
-    
+
 
     private SpriteRenderer iconInstance;
     private bool isCollected = false;
@@ -69,6 +72,15 @@ public class ScoreTarget : MonoBehaviour
     private void Awake()
     {
         CacheRenderers();
+        originalMaterials = new Material[targetRenderers.Length][];
+
+        for (int i = 0; i < targetRenderers.Length; i++)
+        {
+            if (targetRenderers[i] != null)
+            {
+                originalMaterials[i] = targetRenderers[i].sharedMaterials;
+            }
+        }
     }
 
     //private void LateUpdate()
@@ -106,7 +118,53 @@ public class ScoreTarget : MonoBehaviour
         isCollected = false;
     }
 
-    // ターゲット画像の表示・非表示
+    // ハイライトの切り替え
+    public void SetCandyHighlight(
+     bool enabled,
+     Material highlightMaterial = null)
+    {
+        if (targetRenderers == null || originalMaterials == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < targetRenderers.Length; i++)
+        {
+            Renderer targetRenderer = targetRenderers[i];
+
+            if (targetRenderer == null)
+            {
+                continue;
+            }
+
+            if (enabled)
+            {
+                if (highlightMaterial == null)
+                {
+                    continue;
+                }
+
+                Material[] materials =
+                    new Material[targetRenderer.sharedMaterials.Length];
+
+                for (int j = 0; j < materials.Length; j++)
+                {
+                    materials[j] = highlightMaterial;
+                }
+
+                targetRenderer.sharedMaterials = materials;
+            }
+            else
+            {
+                if (i < originalMaterials.Length &&
+                    originalMaterials[i] != null)
+                {
+                    targetRenderer.sharedMaterials =
+                        originalMaterials[i];
+                }
+            }
+        }
+    }
     // ターゲット画像の表示・非表示
     public void SetHighlighted(bool highlighted)
     {

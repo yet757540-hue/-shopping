@@ -6,6 +6,7 @@ using UnityEngine;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine.PlayerLoop;
+using UnityEngine.Assertions.Must;
 
 /// <summary>現在の目標、獲得数、結算得点を管理し、HUD 用の文字列を提供します。</summary>
 public class ScoreboardManager : MonoBehaviour
@@ -46,9 +47,8 @@ public class ScoreboardManager : MonoBehaviour
 
     // 目標の種類数・必要個数の範囲と、終了時の所持品・表示の扱いです。
     [Header("目標ボード設定")]
-    [SerializeField] private int targetCount = 3;
-    [SerializeField] private int minRequiredItemCount = 3;
-    [SerializeField] private int maxRequiredItemCount = 8;
+    [SerializeField] private int minRequiredItemCount = 2;
+    [SerializeField] private int maxRequiredItemCount = 4;
     [SerializeField] private bool resetInventoryOnEnd = true;
     [SerializeField] private bool clearWhenTimerStops = false;
 
@@ -234,7 +234,7 @@ public class ScoreboardManager : MonoBehaviour
         List<ProductCandidate> candidates = BuildUniqueCandidates();
         HashSet<string> usedGenres = new HashSet<string>();
         HashSet<ScoreTarget> usedShelves = new HashSet<ScoreTarget>();
-        int count = Mathf.Min(targetCount, candidates.Count);
+        int count = Mathf.Min(GetTargetTypeCount(), candidates.Count);
         for (int i = 0; i < count; i++)
         {
             List<string> genres = new List<string>();
@@ -255,6 +255,51 @@ public class ScoreboardManager : MonoBehaviour
         RefreshText();
     }
 
+    // 納品成功回数に応じて、必要な商品の種類数を決めます
+    private int GetTargetTypeCount()
+    {
+        int TargetCount;
+
+        if (completedSettlementCount < 5)
+        {
+            if (completedSettlementCount < 2)
+            {
+                TargetCount = 2;
+            }
+            else if (completedSettlementCount < 4)
+            {
+                TargetCount = 3;
+            }
+            else
+            {
+                TargetCount = 4;
+            }
+        }
+        else
+        {
+            TargetCount = lastRequiredCount;
+
+            if (TargetCount >= 4)
+            {
+                candyBuffScript.beforeCandy_Half = false;
+            }
+            else
+            {
+                TargetCount++;
+            }
+           
+
+            if (candyBuffScript.lotteryCandy_Half == true)
+            {
+                TargetCount = 2;
+                candyBuffScript.lotteryCandy_Half = false;
+                candyBuffScript.beforeCandy_Half = true;
+            }
+        }
+
+        lastRequiredCount = TargetCount;
+        return TargetCount;
+    }
     // 未達成の目標があれば警告し、それ以外は設定に応じて所持品を消して目標を終了します。
     public bool TryCompleteScoreboard()
     {
@@ -305,13 +350,14 @@ public class ScoreboardManager : MonoBehaviour
         return true;
     }
 
-  
+
 
     // 達成回数と超過取得個数をゼロに戻します。
     public void ResetScore()
     {
         completedSettlementCount = 0;
         settledExcessTargetItemCount = 0;
+        lastRequiredCount = 0;
     }
 
     // ハイライトと警告を解除し、目標一覧を空にして表示側へ通知します。
@@ -414,11 +460,13 @@ public class ScoreboardManager : MonoBehaviour
     // 目標を終了状態にし、引数と設定に応じて所持品や目標表示を消します。
     private void CompleteScoreboard(bool clearInventory)
     {
+        candyBuffScript.lotteryCandy();
         StopIncompleteFlash();
         RestoreAllTargetHighlights();
         isBoardActive = false;
+        // バフ側にも目標終了を通知
+        RefreshText();
         Debug.Log("complete");
-        candyBuffScript.lotteryCandy();
 
         // ボードを先に無効化しているため、所持品変更通知で目標を再更新しません。
         if (clearInventory && inventory != null)
@@ -604,12 +652,24 @@ public class ScoreboardManager : MonoBehaviour
     }
 
     // 必要数は Inspector の範囲から抽選します。
+    // 納品成功回数に応じて必要数を増やします。
     private int GetRandomRequiredCount()
     {
-        int min = Mathf.Min(minRequiredItemCount, maxRequiredItemCount);
-        int max = Mathf.Max(minRequiredItemCount, maxRequiredItemCount);
-        lastRequiredCount = Mathf.Max(1, UnityEngine.Random.Range(min, max + 1));
-        return lastRequiredCount;
+        int requiredCount;
+        if (completedSettlementCount < 2)
+        {
+            requiredCount = 2;
+        }
+        else if (completedSettlementCount < 4)
+        {
+            requiredCount = 3;
+        }
+        else
+        {
+            requiredCount = 4;
+        }
+        lastRequiredCount = requiredCount;
+        return requiredCount;
     }
 
     // 補正済みの衝突強度から獲得数を計算し、しきい値未満なら取得を拒否します。
@@ -760,6 +820,40 @@ public class ScoreboardManager : MonoBehaviour
         }
     }
 
+
+    // 現在のお使いリストで、まだ必要な商品のScoreTargetを取得
+    public ScoreTarget[] GetCandyHighlightTargets()
+    {
+        List<ScoreTarget> targets = new List<ScoreTarget>();
+
+        if (!IsActive)
+        {
+            return targets.ToArray();
+        }
+
+        foreach (TargetEntry entry in activeEntries)
+        {
+            if (entry == null || entry.target == null)
+            {
+                continue;
+            }
+
+            // 納品済み数と現在の所持数を合計
+            int currentCount =
+                entry.deliveredCount + GetCurrentCount(entry.itemId);
+
+            // 必要数に達していない商品だけ登録
+            bool needed = currentCount < entry.requiredCount;
+
+            if (needed && entry.target.CanCollect())
+            {
+                targets.Add(entry.target);
+            }
+        }
+
+        return targets.ToArray();
+    }
+    
     // 警告色と通常色を交互に表示し、指定回数後に通常色へ戻します。
     private IEnumerator FlashIncompleteCoroutine()
     {
@@ -816,7 +910,6 @@ public class ScoreboardManager : MonoBehaviour
     // Inspector の変更時に、設定値を有効な範囲へ補正します。
     private void OnValidate()
     {
-        targetCount = Mathf.Max(1, targetCount);
         minRequiredItemCount = Mathf.Max(1, minRequiredItemCount);
         maxRequiredItemCount = Mathf.Max(minRequiredItemCount, maxRequiredItemCount);
         targetItemScoreMultiplier = Mathf.Max(0, targetItemScoreMultiplier);
