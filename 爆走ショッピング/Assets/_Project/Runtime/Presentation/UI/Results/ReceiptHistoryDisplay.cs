@@ -1,12 +1,22 @@
 using UnityEngine;
+using TMPro;
 
-/// <summary>保存された獲得商品を既存レシートへ読み込み、上方向へ流します。</summary>
+/// <summary>保存商品とメインシーンから受け取った達成回数を結果UIへ反映します。</summary>
 public sealed class ReceiptHistoryDisplay : MonoBehaviour
 {
     [SerializeField] private ReceiptScroller receiptScroller;
+    [SerializeField] private ScoreRank scoreRank;
+    [SerializeField] private TMP_Text totalAmountText;
+    [SerializeField] private TMP_Text completedSettlementCountText;
     [SerializeField] private bool playOnStart = true;
 
     private void Start()
+    {
+        if (playOnStart) ShowResult();
+    }
+
+    /// <summary>保存商品をレシートへ出し、保存済み達成回数からランクを表示します。</summary>
+    public void ShowResult()
     {
         if (receiptScroller == null)
         {
@@ -14,13 +24,33 @@ public sealed class ReceiptHistoryDisplay : MonoBehaviour
             return;
         }
 
-        // 保存内容をレシートに順番に追加し、最後に合計を含むレシートを流します。
+        // メインシーンで保存した商品履歴をレシートに並べます。
         receiptScroller.ClearItems();
         foreach (CollectedItemStore.Item item in CollectedItemStore.Load())
         {
             receiptScroller.AddPurchasedItem(item.displayName, item.price);
         }
 
-        if (playOnStart) receiptScroller.Play();
+        // 商品価格の合計と、シーンをまたいで保存した達成回数をテキスト表示します。
+        int completedCount = ResultDataStore.ReceiptSceneResultStorage.CompletedSettlementCount;
+        if (totalAmountText != null)
+        {
+            // レシート側に「合計」や「円」が別表示されているので数字だけ設定します。
+            totalAmountText.text = $"{receiptScroller.TotalAmount:N0}";
+        }
+
+        if (completedSettlementCountText != null)
+        {
+            completedSettlementCountText.text = $"{completedCount}";
+        }
+
+        // 同じ達成回数をランク画像の判定にも使います。
+        if (scoreRank != null)
+        {
+            scoreRank.ShowRank(completedCount);
+        }
+
+        receiptScroller.Play();
     }
 }
+

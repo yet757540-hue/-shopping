@@ -154,6 +154,7 @@ MonoBehaviour:
   displayName: 
   itemId: 
   itemWeight: 1
+  price: 0
   collectOnce: 1
   hideWhenCollected: 0
   shelfProducts:
@@ -161,18 +162,22 @@ MonoBehaviour:
     itemId: Carrotbox
     displayName: "\u306B\u3093\u3058\u3093"
     itemWeight: 0
+    price: 82
   - genre: "\u3084\u3055\u3044"
     itemId: Daikonbox
     displayName: "\u3060\u3044\u3053\u3093"
     itemWeight: 0
+    price: 158
   - genre: "\u3084\u3055\u3044"
     itemId: Potatobox
     displayName: "\u30B8\u30E3\u30AC\u30A4\u30E2"
     itemWeight: 0
+    price: 70
   - genre: "\u3084\u3055\u3044"
     itemId: Tomatobox
     displayName: "\u30C8\u30DE\u30C8"
-    itemWeight: 0
+    itemWeight: 149
+    price: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
   iconforwardOffset: 8
   iconHeightOffset: 0.5

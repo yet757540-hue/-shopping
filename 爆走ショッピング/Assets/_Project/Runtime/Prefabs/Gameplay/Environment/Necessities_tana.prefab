@@ -185,6 +185,7 @@ MonoBehaviour:
   displayName: 
   itemId: 
   itemWeight: 1
+  price: 0
   collectOnce: 1
   hideWhenCollected: 0
   shelfProducts:
@@ -192,13 +193,15 @@ MonoBehaviour:
     itemId: Tissuebox
     displayName: "\u30C6\u30A3\u30C3\u30B7\u30E5"
     itemWeight: 0
+    price: 0
   - genre: "\u65E5\u7528\u54C1"
     itemId: Detergentbox
     displayName: "\u305B\u3093\u3056\u3044"
     itemWeight: 0
+    price: 194
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: -0.5, z: 3}
-  iconRotationOffset: {x: 0, y: 270, z: 0}
+  iconforwardOffset: 8
+  iconHeightOffset: 0.5
   targetRenderers: []
 --- !u!65 &8782324110349829033
 BoxCollider:

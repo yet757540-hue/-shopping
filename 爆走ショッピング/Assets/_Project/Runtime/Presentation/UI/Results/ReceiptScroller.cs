@@ -23,9 +23,6 @@ public sealed class ReceiptScroller : MonoBehaviour
     [SerializeField, Min(0f)] private float bottomPadding = 100f;
     [Tooltip("商品1行あたりの高さ。商品追加のたびにレシートもこの分伸びます。")]
     [SerializeField, Min(1f)] private float lineHeight = 64f;
-    [Tooltip("金額表示の通貨記号。例: ?、$")]
-    [SerializeField] private string currencySymbol = "?";
-
     [Header("スクロール")]
     [Tooltip("1秒あたりに上へ動く距離。大きくすると速くなります。")]
     [SerializeField, Min(1f)] private float speed = 500f;
@@ -72,7 +69,7 @@ public sealed class ReceiptScroller : MonoBehaviour
             return;
         }
 
-        label.text = $"{productName}     {currencySymbol}{price:N0}";
+        label.text = $"{productName}     {price:N0}円";
         generatedRows.Add(row.gameObject);
         itemCount++;
         totalAmount += price;

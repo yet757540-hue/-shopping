@@ -2,11 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
-using UnityEngine;
 using TMPro;
 using Unity.VisualScripting;
-using UnityEngine.PlayerLoop;
+using UnityEngine;
 using UnityEngine.Assertions.Must;
+using UnityEngine.PlayerLoop;
 
 /// <summary>現在の目標、獲得数、結算得点を管理し、HUD 用の文字列を提供します。</summary>
 public class ScoreboardManager : MonoBehaviour
@@ -186,6 +186,8 @@ public class ScoreboardManager : MonoBehaviour
         }
 
         ResetScore();
+        // 新しいプレイ開始時に前回の結果保存値を消します。
+        ResultDataStore.ReceiptSceneResultStorage.Clear();
         ClearScoreboard();
     }
 
@@ -287,7 +289,7 @@ public class ScoreboardManager : MonoBehaviour
             {
                 TargetCount++;
             }
-           
+
 
             if (candyBuffScript.lotteryCandy_Half == true)
             {
@@ -423,6 +425,7 @@ public class ScoreboardManager : MonoBehaviour
     {
         settledExcessTargetItemCount += CalculateSettledExcessTargetItemCount();
         completedSettlementCount++;
+        ResultDataStore.ReceiptSceneResultStorage.SaveCompletedSettlementCount(completedSettlementCount);
     }
 
     // 必要数を超えた累計納品数だけを、アイテム ID ごとに重複なく合計します。
@@ -853,7 +856,7 @@ public class ScoreboardManager : MonoBehaviour
 
         return targets.ToArray();
     }
-    
+
     // 警告色と通常色を交互に表示し、指定回数後に通常色へ戻します。
     private IEnumerator FlashIncompleteCoroutine()
     {
@@ -923,3 +926,4 @@ public class ScoreboardManager : MonoBehaviour
         fontSize = Mathf.Max(8, fontSize);
     }
 }
+

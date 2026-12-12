@@ -154,6 +154,7 @@ MonoBehaviour:
   displayName: 
   itemId: 
   itemWeight: 1
+  price: 0
   collectOnce: 1
   hideWhenCollected: 0
   shelfProducts:
@@ -161,23 +162,26 @@ MonoBehaviour:
     itemId: Applebox
     displayName: "\u30EA\u30F3\u30B4"
     itemWeight: 0
+    price: 252
   - genre: "\u304F\u3060\u3082\u306E"
     itemId: Bananabox
     displayName: "\u30D0\u30CA\u30CA"
     itemWeight: 0
+    price: 180
   - genre: "\u304F\u3060\u3082\u306E"
     itemId: Orangebox
     displayName: "\u30AA\u30EC\u30F3\u30B8"
     itemWeight: 0
+    price: 55
   - genre: "\u304F\u3060\u3082\u306E"
     itemId: Watermelonbox
     displayName: "\u30B9\u30A4\u30AB"
     itemWeight: 0
+    price: 1400
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: -1, z: 3}
-  iconRotationOffset: {x: 0, y: 270, z: 0}
+  iconforwardOffset: 8
+  iconHeightOffset: 0.5
   targetRenderers: []
-  highlightMaterial: {fileID: 0}
 --- !u!65 &8072080255517156648
 BoxCollider:
   m_ObjectHideFlags: 0

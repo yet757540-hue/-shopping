@@ -137,6 +137,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: -0.5, z: 3}
   iconRotationOffset: {x: 0, y: 270, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &2977618938739206143
 BoxCollider:
   m_ObjectHideFlags: 0

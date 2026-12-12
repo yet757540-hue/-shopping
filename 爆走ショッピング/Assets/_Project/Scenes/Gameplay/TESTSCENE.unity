@@ -5891,8 +5891,8 @@ MonoBehaviour:
     displayName: "\u30C9\u30EC\u30C3\u30B7\u30F3\u30B0"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 90, z: 0}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!4 &309380822 stripped
@@ -6123,8 +6123,8 @@ MonoBehaviour:
     displayName: "\u304A\u9162"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: -0.5, z: 3}
-  iconRotationOffset: {x: 0, y: 270, z: 0}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!1001 &335154540
@@ -7822,8 +7822,8 @@ MonoBehaviour:
     displayName: "\u30B8\u30E3\u30AC\u30A4\u30E2"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: 3, z: 0}
-  iconRotationOffset: {x: 0, y: 0, z: 90}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!65 &469253517
@@ -10062,8 +10062,8 @@ MonoBehaviour:
     displayName: "\u3060\u3044\u3053\u3093"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: 3, z: 0}
-  iconRotationOffset: {x: 0, y: 0, z: 90}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!65 &563779813
@@ -10791,8 +10791,8 @@ MonoBehaviour:
     displayName: "\u3058\u3083\u304C\u3044\u3053\u30D0\u30BF\u30FC"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
-  iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 90, z: 0}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!114 &587747812
@@ -12515,8 +12515,8 @@ MonoBehaviour:
     displayName: "\u30AA\u30EC\u30F3\u30B8"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: 2, z: 0}
-  iconRotationOffset: {x: 0, y: 0, z: 90}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!114 &658832183
@@ -14394,8 +14394,8 @@ MonoBehaviour:
     displayName: "\u30B3\u30F3\u30BD\u30E1\u30DD\u30C6\u30C1"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
-  iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 90, z: 0}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!114 &794863762
@@ -22447,8 +22447,8 @@ MonoBehaviour:
     displayName: "\u30DE\u30E8\u30CD\u30FC\u30BA"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 90, z: 0}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!114 &1270945164
@@ -23706,8 +23706,8 @@ MonoBehaviour:
     displayName: "\u3046\u3059\u3057\u304A\u30DD\u30C6\u30C1"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
-  iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 90, z: 0}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!114 &1317434334
@@ -26661,8 +26661,8 @@ MonoBehaviour:
     displayName: "\u306E\u308A\u3057\u304A\u30DD\u30C6\u30C1"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
-  iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 90, z: 0}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!114 &1485849663
@@ -29529,8 +29529,8 @@ MonoBehaviour:
     displayName: "\u30EC\u30E2\u30F3"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: 2, z: 0}
-  iconRotationOffset: {x: 0, y: 0, z: 90}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!114 &1691479976
@@ -34106,8 +34106,8 @@ MonoBehaviour:
     displayName: "\u3058\u3083\u304C\u3044\u3053\u30B5\u30E9\u30C0"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
-  iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 90, z: 0}
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
 --- !u!114 &1958494195
@@ -35944,9 +35944,10 @@ MonoBehaviour:
     displayName: "\u3058\u3083\u304C\u3044\u3053\u30C1\u30FC\u30BA"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
-  iconPositionOffset: {x: 0, y: -0.5, z: -3}
-  iconRotationOffset: {x: 0, y: 90, z: 0}
-  targetRenderers: []
+  iconPositionOffset: {x: 0, y: 0.5, z: 8}
+  iconRotationOffset: {x: 0, y: 0, z: 0}
+  targetRenderers:
+  - {fileID: 0}
   highlightMaterial: {fileID: 0}
 --- !u!114 &2093050052
 MonoBehaviour:
