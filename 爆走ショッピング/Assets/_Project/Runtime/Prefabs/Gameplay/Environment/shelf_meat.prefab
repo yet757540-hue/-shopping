@@ -109,6 +109,7 @@ MonoBehaviour:
   iconPositionOffset: {x: 0, y: 3, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 90}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!65 &-2166688492025828164
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -142,4 +143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c538f1f40aae304ea0c4c0e76ec8d8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectAttach
-  particle: {fileID: 6704568711332667320, guid: ea5e52cd24d405444b8b2006cb7e2e87, type: 3}
+  particles:
+  - {fileID: 676840405004414822, guid: f83e01b132ad3d54a9d2a02cf36536cb, type: 3}
+  - {fileID: 5300287002674561558, guid: eb086f9f84ee3df42904b1c44c42f203, type: 3}
+  - {fileID: 2930099278781918024, guid: ff52693962910334488a1eeb349d8aa7, type: 3}

@@ -3,16 +3,20 @@ using UnityEngine;
 public class EffectAttach : MonoBehaviour
 {
     [SerializeField]
-    [Tooltip("tana EF")]
-    private ParticleSystem particle;
+    [Tooltip("再生するエフェクト")]
+    private ParticleSystem[] particles;
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (!collision.gameObject.CompareTag("Player"))
+            return;
 
-        if (collision.gameObject.CompareTag("Player"))
+        foreach (ParticleSystem particle in particles)
         {
-            ParticleSystem newParticle = Instantiate(particle);
-            newParticle.transform.position = transform.position;
+            if (particle == null)
+                continue;
+
+            ParticleSystem newParticle = Instantiate(particle, transform.position, Quaternion.identity);
             newParticle.Play();
         }
     }

@@ -205,9 +205,10 @@ MonoBehaviour:
   hideWhenCollected: 0
   shelfProducts: []
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
-  iconPositionOffset: {x: 0, y: -0.5, z: 3}
+  iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 270, z: 0}
   targetRenderers: []
+  highlightMaterial: {fileID: 0}
 --- !u!114 &3263616450615190227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,7 +221,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c538f1f40aae304ea0c4c0e76ec8d8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectAttach
-  particle: {fileID: 6704568711332667320, guid: ea5e52cd24d405444b8b2006cb7e2e87, type: 3}
+  particles:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!65 &8026521578202517721
 BoxCollider:
   m_ObjectHideFlags: 0
