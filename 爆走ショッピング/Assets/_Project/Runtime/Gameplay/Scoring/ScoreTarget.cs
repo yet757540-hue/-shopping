@@ -436,7 +436,18 @@ public class ScoreTarget : MonoBehaviour
         if (rushTextInstance != null)
         {
             Destroy(rushTextInstance.gameObject);
+            Debug.LogError("TT");
             rushTextInstance = null;
+            SetRushTextVisible(false);
+        }
+    }
+    public void DestroyRushText()
+    {
+        if (rushTextInstance != null)
+        {
+            Destroy(rushTextInstance.gameObject);
+            rushTextInstance = null;
+            isRushTextVisible = false;
         }
     }
 

@@ -84,6 +84,11 @@ public class ScoreboardManager : MonoBehaviour
     [SerializeField] private int completedSettlementCount = 0;
     [SerializeField] private int settledExcessTargetItemCount = 0;
 
+    [Header("納品可能アイコン")]
+    [SerializeField] private GameObject deliverIconPrefab;
+    [SerializeField] private Vector3 deliverIconOffset = new Vector3(0f, 2f, 0f);
+    [SerializeField] private Vector3 deliverIconRotation = new Vector3(0f, 0f, 90f);
+    private readonly List<GameObject> deliverIcons = new List<GameObject>();
     private readonly List<TargetEntry> activeEntries = new List<TargetEntry>();
     private readonly StringBuilder textBuilder = new StringBuilder();
     private Color normalTextColor = Color.white;
@@ -159,6 +164,12 @@ public class ScoreboardManager : MonoBehaviour
         }
 
         carrytext.SetActive(CanDeliver);
+        if (carrytext != null)
+        {
+            carrytext.SetActive(CanDeliver);
+        }
+
+        UpdateDeliverIcons();
     }
     // 目標ボードが有効で、目標が一件以上あるかを返します。
     public bool IsActive => isBoardActive && activeEntries.Count > 0;
@@ -190,7 +201,53 @@ public class ScoreboardManager : MonoBehaviour
         ResultDataStore.ReceiptSceneResultStorage.Clear();
         ClearScoreboard();
     }
+    private void CreateDeliverIcons()
+    {
+        // 前回生成したアイコンを削除
+        foreach (GameObject icon in deliverIcons)
+        {
+            if (icon != null)
+            {
+                Destroy(icon);
+            }
+        }
 
+        deliverIcons.Clear();
+
+        if (deliverIconPrefab == null || settlementAreas == null)
+        {
+            return;
+        }
+
+        foreach (SettlementArea area in settlementAreas)
+        {
+            if (area == null)
+            {
+                continue;
+            }
+
+            GameObject icon = Instantiate
+                (
+     deliverIconPrefab,
+     area.transform.position + deliverIconOffset,
+     Quaternion.Euler(deliverIconRotation)
+        );
+            icon.SetActive(false);
+            deliverIcons.Add(icon);
+        }
+    }
+    private void UpdateDeliverIcons()
+    {
+        bool canDeliver = CanDeliver;
+
+        foreach (GameObject icon in deliverIcons)
+        {
+            if (icon != null)
+            {
+                icon.SetActive(canDeliver);
+            }
+        }
+    }
     // 所持品の変化と結算エリアの入退場イベントを購読します。
     private void OnEnable()
     {
@@ -473,6 +530,10 @@ public class ScoreboardManager : MonoBehaviour
             : inventory.TryAddItem(target, itemGain);
         if (!added) return;
         if (!isBoardActive) return;
+
+        // ぶつかった対象の「つっこめ！」を消す
+        target.SetRushTextVisible(false);
+
         UpdateTargetHighlight(target);
         RefreshText();
     }
@@ -580,6 +641,7 @@ public class ScoreboardManager : MonoBehaviour
 
         SubscribeInventory();
         SubscribeSettlementArea();
+        CreateDeliverIcons();
         RefreshText();
     }
 
