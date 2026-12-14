@@ -237,24 +237,86 @@ public class ScoreboardManager : MonoBehaviour
         HashSet<string> usedGenres = new HashSet<string>();
         HashSet<ScoreTarget> usedShelves = new HashSet<ScoreTarget>();
         int count = Mathf.Min(GetTargetTypeCount(), candidates.Count);
+
         for (int i = 0; i < count; i++)
         {
+            // 選択可能なジャンルを取得
             List<string> genres = new List<string>();
+
             foreach (ProductCandidate c in candidates)
-                if (!usedGenres.Contains(c.genre) && c.shelves.Exists(x => x != null && !usedShelves.Contains(x)) && !genres.Contains(c.genre))
+            {
+                if (!usedGenres.Contains(c.genre) &&
+                    c.shelves.Exists(x => x != null && !usedShelves.Contains(x)) &&
+                    !genres.Contains(c.genre))
+                {
                     genres.Add(c.genre);
-            if (genres.Count == 0) break;
-            string genre = genres[UnityEngine.Random.Range(0, genres.Count)];
+                }
+            }
+
+            if (genres.Count == 0)
+            {
+                break;
+            }
+
+            // ジャンルをランダムに選択
+            string genre =
+                genres[UnityEngine.Random.Range(0, genres.Count)];
+
             usedGenres.Add(genre);
-            List<ProductCandidate> products = candidates.FindAll(x => x.genre == genre && x.shelves.Exists(y => y != null && !usedShelves.Contains(y)));
-            ProductCandidate product = products[UnityEngine.Random.Range(0, products.Count)];
-            List<ScoreTarget> shelves = product.shelves.FindAll(x => x != null && !usedShelves.Contains(x));
-            ScoreTarget selectedShelf = shelves[UnityEngine.Random.Range(0, shelves.Count)];
+
+            // 選択したジャンルの商品を取得
+            List<ProductCandidate> products =
+                candidates.FindAll(x =>
+                    x.genre == genre &&
+                    x.shelves.Exists(y => y != null && !usedShelves.Contains(y)));
+
+            if (products.Count == 0)
+            {
+                break;
+            }
+
+            ProductCandidate product =
+                products[UnityEngine.Random.Range(0, products.Count)];
+
+            // 商品が置かれている棚を取得
+            List<ScoreTarget> shelves =
+                product.shelves.FindAll(x =>
+                    x != null && !usedShelves.Contains(x));
+
+            if (shelves.Count == 0)
+            {
+                break;
+            }
+
+            ScoreTarget selectedShelf =
+                shelves[UnityEngine.Random.Range(0, shelves.Count)];
+
             usedShelves.Add(selectedShelf);
-            activeEntries.Add(new TargetEntry { target = selectedShelf, genre = product.genre, itemId = product.itemId, displayName = product.displayName, itemWeight = product.itemWeight, requiredCount = GetRandomRequiredCount() });
+
+            // 目標として登録
+            activeEntries.Add(new TargetEntry
+            {
+                target = selectedShelf,
+                genre = product.genre,
+                itemId = product.itemId,
+                displayName = product.displayName,
+                itemWeight = product.itemWeight,
+                requiredCount = GetRandomRequiredCount()
+            });
+
+            // 目標画像の表示
             selectedShelf.SetHighlighted(selectedShelf.CanCollect());
         }
+
+        // つっこめ表示を更新
+        UpdateRushText();
+
         RefreshText();
+        // つっこめ表示を更新
+        UpdateRushText();
+
+    RefreshText();
+   
     }
 
     // 納品成功回数に応じて、必要な商品の種類数を決めます
@@ -365,6 +427,13 @@ public class ScoreboardManager : MonoBehaviour
     // ハイライトと警告を解除し、目標一覧を空にして表示側へ通知します。
     public void ClearScoreboard()
     {
+        foreach (ScoreTarget target in targetPool)
+        {
+            if (target != null)
+            {
+                target.SetRushTextVisible(false);
+            }
+        }
         RestoreAllTargetHighlights();
         StopIncompleteFlash();
 
@@ -907,6 +976,35 @@ public class ScoreboardManager : MonoBehaviour
         if (scoreboardView != null)
         {
             scoreboardView.SetWarning(warning);
+        }
+    }
+
+    // 2回目の納品が完了するまでは、現在の目標に「つっこめ！」を表示します。
+    private void UpdateRushText()
+    {
+        bool shouldShow = completedSettlementCount < 2;
+
+        // いったん全ての目標候補の表示を消します。
+        foreach (ScoreTarget target in targetPool)
+        {
+            if (target != null)
+            {
+                target.SetRushTextVisible(false);
+            }
+        }
+
+        // 現在の目標だけに表示します。
+        if (!shouldShow)
+        {
+            return;
+        }
+
+        foreach (TargetEntry entry in activeEntries)
+        {
+            if (entry != null && entry.target != null)
+            {
+                entry.target.SetRushTextVisible(true);
+            }
         }
     }
 

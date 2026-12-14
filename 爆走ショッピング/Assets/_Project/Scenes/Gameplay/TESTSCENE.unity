@@ -3303,10 +3303,14 @@ MonoBehaviour:
     displayName: "\u3084\u304D\u305D\u3070"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &193523644
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4936,10 +4940,14 @@ MonoBehaviour:
     displayName: "\u30C9\u30EC\u30C3\u30B7\u30F3\u30B0"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!4 &309380822 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: df31c0a75aac06143a700deca3f15d29, type: 3}
@@ -5023,10 +5031,14 @@ MonoBehaviour:
     displayName: "\u30E8\u30FC\u30B0\u30EB\u30C8"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &325669804
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5273,10 +5285,14 @@ MonoBehaviour:
     displayName: "\u304A\u9162"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!1001 &335154540
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6903,10 +6919,14 @@ MonoBehaviour:
     displayName: "\u30B8\u30E3\u30AC\u30A4\u30E2"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &469253517
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8548,10 +8568,14 @@ MonoBehaviour:
     displayName: "\u3060\u3044\u3053\u3093"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &563779813
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9145,10 +9169,14 @@ MonoBehaviour:
     displayName: "\u30B9\u30D7\u30EA\u30F3\u30B0\u3046\u3059\u3057\u304A"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!114 &587747812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10261,10 +10289,14 @@ MonoBehaviour:
     displayName: "\u307F\u304B\u3093"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!114 &658832183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11886,10 +11918,14 @@ MonoBehaviour:
     displayName: "\u30B3\u30F3\u30BD\u30E1\u30DD\u30C6\u30C1"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &794863763
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14003,6 +14039,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27141070529d93c459594ee37f47ca95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CandyBuffScript
+  achievementImage: {fileID: 0}
+  achievementSprite: {fileID: 0}
+  achievementDuration: 1
+  candyImage: {fileID: 0}
+  canseeCandySprite: {fileID: 0}
+  halfCandySprite: {fileID: 0}
+  timeCandySprite: {fileID: 0}
+  candyImageDuration: 1.5
   scoreboardManager: {fileID: 1895983744}
   candyHighlightMaterial: {fileID: 2100000, guid: 3c3b0523a21d4f21866d895fc2b250c2, type: 2}
   timerManager: {fileID: 1329814066}
@@ -15226,10 +15270,14 @@ MonoBehaviour:
     displayName: "\u725B\u4E73"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &1027523618
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18714,10 +18762,14 @@ MonoBehaviour:
     displayName: "\u30DE\u30E8\u30CD\u30FC\u30BA"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!114 &1270945164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19658,7 +19710,11 @@ MonoBehaviour:
   inventory: {fileID: 805123028}
   collisionReporter: {fileID: 805123029}
   impactSettings: {fileID: 805123026}
-  settlementAreas: []
+  settlementAreas:
+  - {fileID: 388410271}
+  - {fileID: 25607945}
+  - {fileID: 125732144}
+  - {fileID: 585218270}
   timerManager: {fileID: 1329814066}
   scoreboardManager: {fileID: 1895983744}
   pauseManager: {fileID: 1312923394}
@@ -19855,10 +19911,14 @@ MonoBehaviour:
     displayName: "\u3046\u3059\u3057\u304A\u30DD\u30C6\u30C1"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &1317434335
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20825,10 +20885,14 @@ MonoBehaviour:
     displayName: "\u30CC\u30FC\u30C9\u30EB\u30B7\u30FC\u30D5\u30FC\u30C9"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &1375559249
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21952,10 +22016,14 @@ MonoBehaviour:
     displayName: "\u306E\u308A\u3057\u304A\u30DD\u30C6\u30C1"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!114 &1485849663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22730,10 +22798,14 @@ MonoBehaviour:
     displayName: "\u30B5\u30FC\u30E2\u30F3\u7F36"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &1558644920
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24735,10 +24807,14 @@ MonoBehaviour:
     displayName: "\u30EC\u30E2\u30F3"
     itemWeight: 0
   iconPrefab: {fileID: 7812805121917651457, guid: 3f865930bd109794b9c5a723fa5c98ea, type: 3}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0.5, z: 8}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!114 &1691479976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28529,10 +28605,14 @@ MonoBehaviour:
     displayName: "\u30B9\u30D7\u30EA\u30F3\u30B0\u30B5\u30EF\u30FC"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!114 &1958494195
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29779,10 +29859,14 @@ MonoBehaviour:
     displayName: "\u30DB\u30A4\u30C3\u30D7"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers: []
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!65 &2078962325
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -30074,11 +30158,15 @@ MonoBehaviour:
     displayName: "\u30B9\u30D7\u30EA\u30F3\u30B0\u30C1\u30FC\u30BA"
     itemWeight: 0
   iconPrefab: {fileID: 975163757}
+  iconWorldScale: {x: 1, y: 1, z: 1}
   iconPositionOffset: {x: 0, y: 0, z: 0}
   iconRotationOffset: {x: 0, y: 0, z: 0}
   targetRenderers:
   - {fileID: 0}
   highlightMaterial: {fileID: 0}
+  rushTextPrefab: {fileID: 0}
+  rushTextHeightOffset: 1
+  playerTransform: {fileID: 0}
 --- !u!114 &2093050052
 MonoBehaviour:
   m_ObjectHideFlags: 0

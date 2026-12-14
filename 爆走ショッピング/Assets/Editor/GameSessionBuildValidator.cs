@@ -55,9 +55,10 @@ public sealed class GameSessionBuildValidator : IPreprocessBuildWithReport
                 continue;
             }
 
-            if (!root.ValidateReferences(false))
+            if (!root.ValidateReferences(true))
             {
-                throw new BuildFailedException("[GameSessionBuildValidator] Invalid GameSessionRoot in " + scene.path);
+                throw new BuildFailedException(
+                    "[GameSessionBuildValidator] Invalid GameSessionRoot in " + scene.path);
             }
 
             if (Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude).Length != 1)

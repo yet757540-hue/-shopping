@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -36,6 +37,8 @@ public class ScoreTarget : MonoBehaviour
     [Header("ターゲット画像")]
     [SerializeField] private SpriteRenderer iconPrefab;
 
+    [Header("アイコンサイズ")]
+    [SerializeField] private Vector3 iconWorldScale = Vector3.one;
     [Header("アイコン位置調整")]
     [SerializeField]
     private Vector3 iconPositionOffset =
@@ -52,8 +55,20 @@ public class ScoreTarget : MonoBehaviour
     [SerializeField] private Material highlightMaterial;
     private Material[][] originalMaterials;
 
+    [Header("つっこめ表示")]
+    [Tooltip("「つっこめ！」と表示するTextMeshProのPrefab")]
+    [SerializeField] private TMP_Text rushTextPrefab;
 
+    [Tooltip("オブジェクト上端からの文字の高さ")]
+    [SerializeField] private float rushTextHeightOffset = 1.0f;
 
+    [Tooltip("プレイヤーのTransform。未設定ならPlayerタグから取得")]
+    [SerializeField] private Transform playerTransform;
+
+    private TMP_Text rushTextInstance;
+    private bool isRushTextVisible = false;
+
+    private GameObject iconRoot;
     private SpriteRenderer iconInstance;
     private bool isCollected = false;
 
@@ -68,7 +83,6 @@ public class ScoreTarget : MonoBehaviour
     public float ItemWeight => Mathf.Max(0f, itemWeight);
 
     public bool IsCollected => isCollected;
-
     private void Awake()
     {
         CacheRenderers();
@@ -83,15 +97,109 @@ public class ScoreTarget : MonoBehaviour
         }
     }
 
-    //private void LateUpdate()
-    //{
-    //    // 画像をカメラの方向に向ける
-    //    if (iconInstance != null && Camera.main != null)
-    //    {
-    //        iconInstance.transform.rotation =
-    //            Camera.main.transform.rotation;
-    //    }
-    //}
+    private void LateUpdate()
+    {
+        // アイコンの位置・回転・サイズを更新
+        if (iconRoot != null)
+        {
+            Vector3 worldPosition =
+                transform.TransformPoint(GetIconLocalPosition());
+
+            iconRoot.transform.position =
+                worldPosition + iconPositionOffset;
+
+            iconRoot.transform.rotation =
+                Quaternion.Euler(iconRotationOffset);
+
+            iconRoot.transform.localScale = Vector3.one;
+        }
+
+        // つっこめ表示がなければ終了
+        if (rushTextInstance == null)
+        {
+            return;
+        }
+
+        // 文字の位置を更新
+        UpdateRushTextPosition();
+
+        // プレイヤーの方向を向かせる
+        if (playerTransform != null)
+        {
+            Vector3 direction =
+                playerTransform.position - rushTextInstance.transform.position;
+
+            if (direction.sqrMagnitude > 0.001f)
+            {
+                rushTextInstance.transform.rotation =
+                    Quaternion.LookRotation(direction);
+            }
+        }
+    }
+    // 目標オブジェクトの上端に文字を配置します。
+    // 目標オブジェクトの上端に文字を配置します。
+    private void UpdateRushTextPosition()
+    {
+        if (rushTextInstance == null)
+        {
+            return;
+        }
+
+        Vector3 worldTop =
+            transform.TransformPoint(GetIconLocalPosition());
+
+        rushTextInstance.transform.position =
+            worldTop + Vector3.up * rushTextHeightOffset;
+    }
+
+    // 「つっこめ！」の表示・非表示を切り替えます。
+    public void SetRushTextVisible(bool visible)
+    {
+        if (visible)
+        {
+            if (rushTextInstance != null)
+            {
+                return;
+            }
+
+            if (rushTextPrefab == null)
+            {
+                Debug.LogWarning(
+                    "[ScoreTarget] Rush Text Prefabが設定されていません。",
+                    this
+                );
+                return;
+            }
+
+            // プレイヤーを取得
+            if (playerTransform == null)
+            {
+                GameObject player =
+                    GameObject.FindGameObjectWithTag("Player");
+
+                if (player != null)
+                {
+                    playerTransform = player.transform;
+                }
+            }
+
+            // 文字を生成
+            rushTextInstance = Instantiate(rushTextPrefab);
+            rushTextInstance.text = "つっこめ！";
+
+            UpdateRushTextPosition();
+        }
+        else
+        {
+            if (rushTextInstance != null)
+            {
+                Destroy(rushTextInstance.gameObject);
+                rushTextInstance = null;
+            }
+        }
+
+        isRushTextVisible = visible;
+    }
 
     // 取得可能か確認
     public bool CanCollect()
@@ -165,18 +273,44 @@ public class ScoreTarget : MonoBehaviour
             }
         }
     }
+
+    // アイコンのワールドスケールを一定にする
+    // アイコンのワールドスケールを一定にする
+    private void MaintainIconWorldScale()
+    {
+        if (iconRoot == null)
+        {
+            return;
+        }
+
+        Vector3 parentScale = iconRoot.transform.parent.lossyScale;
+
+        if (Mathf.Abs(parentScale.x) < 0.0001f ||
+            Mathf.Abs(parentScale.y) < 0.0001f ||
+            Mathf.Abs(parentScale.z) < 0.0001f)
+        {
+            return;
+        }
+
+        Vector3 prefabScale = iconPrefab.transform.localScale;
+
+        iconRoot.transform.localScale = new Vector3(
+            iconWorldScale.x / (parentScale.x * prefabScale.x),
+            iconWorldScale.y / (parentScale.y * prefabScale.y),
+            iconWorldScale.z / (parentScale.z * prefabScale.z)
+        );
+    }
+
     // ターゲット画像の表示・非表示
     public void SetHighlighted(bool highlighted)
     {
         if (highlighted)
         {
-            // すでに画像が存在する場合は何もしない
-            if (iconInstance != null)
+            if (iconRoot != null)
             {
                 return;
             }
 
-            // Prefabが設定されていない場合
             if (iconPrefab == null)
             {
                 Debug.LogWarning(
@@ -186,27 +320,28 @@ public class ScoreTarget : MonoBehaviour
                 return;
             }
 
-            // 画像を生成
-            iconInstance = Instantiate(iconPrefab, transform);
+            // 親を持たない空のオブジェクトを生成
+            iconRoot = new GameObject("IconRoot");
 
-            // オブジェクト上端を基準に位置を調整
-            iconInstance.transform.localPosition =
-                GetIconLocalPosition() + iconPositionOffset;
+            // アイコンを生成
+            iconInstance = Instantiate(
+                iconPrefab,
+                iconRoot.transform
+            );
 
-            // 画像の回転を調整
-            iconInstance.transform.localRotation =
-                Quaternion.Euler(iconRotationOffset);
-
-            iconInstance.transform.localScale =Vector3.one;
+            // アイコンの基本設定
+            iconInstance.transform.localPosition = Vector3.zero;
+            iconInstance.transform.localRotation = Quaternion.identity;
+            iconInstance.transform.localScale = Vector3.one;
 
             Debug.Log("ターゲット表示: " + DisplayName, this);
         }
         else
         {
-            // 画像を削除
-            if (iconInstance != null)
+            if (iconRoot != null)
             {
-                Destroy(iconInstance.gameObject);
+                Destroy(iconRoot);
+                iconRoot = null;
                 iconInstance = null;
             }
         }
@@ -292,18 +427,16 @@ public class ScoreTarget : MonoBehaviour
     }
 
     // 無効化時に画像を削除
-    private void OnDisable()
-    {
-        SetHighlighted(false);
-    }
-
-    // 破棄時に画像を削除
     private void OnDestroy()
     {
-        if (iconInstance != null)
+        if (iconRoot != null)
         {
-            Destroy(iconInstance.gameObject);
-            iconInstance = null;
+            Destroy(iconRoot);
+        }
+        if (rushTextInstance != null)
+        {
+            Destroy(rushTextInstance.gameObject);
+            rushTextInstance = null;
         }
     }
 

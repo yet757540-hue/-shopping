@@ -1,9 +1,26 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CandyBuffScript : MonoBehaviour
 {
+    [Header("お使い達成スプライト")]
+    [SerializeField] private Image achievementImage;
+    [SerializeField] private Sprite achievementSprite;
+    [SerializeField] private float achievementDuration = 1f;
+    [Header("アメ画像表示")]
+    [SerializeField] private Image candyImage;
+
+    // アメごとの画像
+    [SerializeField] private Sprite canseeCandySprite;
+    [SerializeField] private Sprite halfCandySprite;
+    [SerializeField] private Sprite timeCandySprite;
+
+    // 画像の表示時間
+    [SerializeField] private float candyImageDuration = 1.5f;
+
+    private Coroutine candyImageCoroutine;
 
     [Header("ハイライト設定")]
     [SerializeField] private ScoreboardManager scoreboardManager;
@@ -36,13 +53,23 @@ public class CandyBuffScript : MonoBehaviour
     //アメはノーマルは30%ずつ、スペシャル(全部盛り)は10%
     private void Start()
     {
-     beforeCandy_cansee = false;
-     beforeCandy_Half = true;
-     beforeCandy_Time = false;
+        beforeCandy_cansee = false;
+        beforeCandy_Half = true;
+        beforeCandy_Time = false;
 
-     lotteryCandy_cansee = false;
-     lotteryCandy_Half = false;
-     lotteryCandy_Time = false;
+        lotteryCandy_cansee = false;
+        lotteryCandy_Half = false;
+        lotteryCandy_Time = false;
+
+        // 最初はアメ画像を非表示にする
+        if (candyImage != null)
+        {
+            candyImage.gameObject.SetActive(false);
+        }
+        if (achievementImage != null)
+        {
+            achievementImage.gameObject.SetActive(false);
+        }
     }
     private void Update()
     {
@@ -81,14 +108,18 @@ public class CandyBuffScript : MonoBehaviour
                 lotteryCandy_cansee = true;
                 beforeCandy_cansee = true;
                 beforeCandy_Time = false;
+
                 Cansee_Candy();
+                ShowCandyImage(canseeCandySprite);
             }
             else if (randomValue >= 51)
             {
                 lotteryCandy_Time = true;
                 beforeCandy_Time = true;
                 beforeCandy_cansee = false;
+
                 Time_Candy();
+                ShowCandyImage(timeCandySprite);
             }
         }
         else
@@ -98,7 +129,10 @@ public class CandyBuffScript : MonoBehaviour
                 lotteryCandy_Half = true;
                 beforeCandy_Half = true;
                 beforeCandy_Time = false;
-                beforeCandy_cansee=false;
+                beforeCandy_cansee = false;
+
+                ShowCandyImage(halfCandySprite);
+
                 Debug.Log("guaaaaaa");
             }
             else if(randomValue>=51)
@@ -108,14 +142,18 @@ public class CandyBuffScript : MonoBehaviour
                     lotteryCandy_Time = true;
                     beforeCandy_Time = true;
                     beforeCandy_cansee = false;
+
                     Time_Candy();
+                    ShowCandyImage(timeCandySprite);
                 }
                 else if (beforeCandy_Time==true)
                 {
                     lotteryCandy_cansee = true;
                     beforeCandy_cansee = true;
                     beforeCandy_Time = false;
+
                     Cansee_Candy();
+                    ShowCandyImage(canseeCandySprite);
                 }
             }
         }
@@ -249,5 +287,49 @@ public class CandyBuffScript : MonoBehaviour
 
         lotteryCandy_cansee = false;
         canseeCoroutine = null;
+    }
+
+    private void ShowCandyImage(Sprite candySprite)
+    {
+        if (candyImage == null || candySprite == null)
+        {
+            Debug.LogWarning("アメ画像またはImageが設定されていません。");
+            return;
+        }
+
+        // 前の表示処理があれば停止
+        if (candyImageCoroutine != null)
+        {
+            StopCoroutine(candyImageCoroutine);
+        }
+
+        // 画像を設定
+        candyImage.sprite = candySprite;
+
+        // お使い達成表示から開始
+        candyImageCoroutine =
+            StartCoroutine(CandyRewardDisplayRoutine());
+    }
+
+    // お使い達成 → アメ画像の順番で表示
+    private IEnumerator CandyRewardDisplayRoutine()
+    {
+        // お使い達成スプライトを設定
+        achievementImage.sprite = achievementSprite;
+        achievementImage.gameObject.SetActive(true);
+
+        candyImage.gameObject.SetActive(false);
+
+        yield return new WaitForSecondsRealtime(achievementDuration);
+
+        achievementImage.gameObject.SetActive(false);
+
+        candyImage.gameObject.SetActive(true);
+
+        yield return new WaitForSecondsRealtime(candyImageDuration);
+
+        candyImage.gameObject.SetActive(false);
+
+        candyImageCoroutine = null;
     }
 }
